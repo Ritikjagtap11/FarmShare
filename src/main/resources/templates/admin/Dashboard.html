@@ -1,4 +1,322 @@
 <!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | FarmShare</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/farmshare.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin.css}">
+
+</head>
+
+<body>
+
+    <!-- Common Sidebar -->
+
+    <div th:replace="~{equipment/sidebar :: sidebar}">
+    </div>
+
+
+    <!-- Main Content -->
+
+    <div class="content">
+
+        <h1>Admin Dashboard</h1>
+
+        <p class="page-description">
+            Welcome to FarmShare Admin Panel
+        </p>
+
+
+        <!-- Dashboard Statistics -->
+
+        <div class="dashboard-cards">
+
+
+            <!-- Total Users -->
+
+            <div class="card users-card">
+
+                <h3>Total Users</h3>
+
+                <h2 th:text="${stats.totalUsers()}">
+                    0
+                </h2>
+
+                <a th:href="@{/admin/users}">
+                    View Users
+                </a>
+
+            </div>
+
+
+            <!-- Total Equipment -->
+
+            <div class="card equipment-card">
+
+                <h3>Total Equipment</h3>
+
+                <h2 th:text="${stats.totalEquipment()}">
+                    0
+                </h2>
+
+                <a th:href="@{/admin/equipment}">
+                    View Equipment
+                </a>
+
+            </div>
+
+
+            <!-- Total Bookings -->
+
+            <div class="card booking-card">
+
+                <h3>Total Bookings</h3>
+
+                <h2 th:text="${stats.total()}">
+                    0
+                </h2>
+
+                <a th:href="@{/admin/bookings}">
+                    View Requests
+                </a>
+
+            </div>
+
+
+            <!-- Total Revenue -->
+
+            <div class="card revenue-card">
+
+                <h3>Total Revenue</h3>
+
+                <h2>
+
+                    ₹<span th:text="${#numbers.formatDecimal(
+                        stats.paidRevenue(),
+                        1,
+                        'COMMA',
+                        2,
+                        'POINT')}">
+                        0.00
+                    </span>
+
+                </h2>
+
+                <a th:href="@{/admin/rentals}">
+                    View Rentals
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Booking Summary -->
+
+        <h2>Booking Summary</h2>
+
+        <div class="activity-cards">
+
+
+            <!-- Pending Bookings -->
+
+            <div class="card pending-card">
+
+                <h3>Pending Requests</h3>
+
+                <h2 th:text="${stats.pending()}">
+                    0
+                </h2>
+
+                <a th:href="@{/admin/bookings}">
+                    View Requests
+                </a>
+
+            </div>
+
+
+            <!-- Accepted Bookings -->
+
+            <div class="card accepted-card">
+
+                <h3>Accepted Bookings</h3>
+
+                <h2 th:text="${stats.accepted()}">
+                    0
+                </h2>
+
+                <a th:href="@{/admin/rentals}">
+                    View Details
+                </a>
+
+            </div>
+
+
+            <!-- Active Rentals -->
+
+            <div class="card active-card">
+
+                <h3>Active Rentals</h3>
+
+                <h2 th:text="${stats.active()}">
+                    0
+                </h2>
+
+                <a th:href="@{/admin/rentals}">
+                    View Details
+                </a>
+
+            </div>
+
+
+            <!-- Completed Rentals -->
+
+            <div class="card completed-card">
+
+                <h3>Completed Rentals</h3>
+
+                <h2 th:text="${stats.completed()}">
+                    0
+                </h2>
+
+                <a th:href="@{/admin/rentals}">
+                    View Details
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Recent Bookings -->
+
+        <div class="table-box">
+
+            <h2>Recent Bookings</h2>
+
+            <table th:if="${!#lists.isEmpty(recentBookings)}">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Booking ID</th>
+
+                        <th>Farmer Name</th>
+
+                        <th>Equipment</th>
+
+                        <th>Start Date</th>
+
+                        <th>End Date</th>
+
+                        <th>Amount</th>
+
+                        <th>Booking Status</th>
+
+                        <th>Payment Status</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr th:each="booking : ${recentBookings}">
+
+                        <td th:text="${booking.id}">
+                        </td>
+
+                        <td th:text="${booking.user.name}">
+                        </td>
+
+                        <td th:text="${booking.equipment.name}">
+                        </td>
+
+                        <td th:text="${#temporals.format(
+                            booking.startDate,
+                            'dd MMM yyyy')}">
+                        </td>
+
+                        <td th:text="${#temporals.format(
+                            booking.endDate,
+                            'dd MMM yyyy')}">
+                        </td>
+
+                        <td class="money">
+
+                            ₹<span th:text="${#numbers.formatDecimal(
+                                booking.totalAmount,
+                                1,
+                                'COMMA',
+                                2,
+                                'POINT')}">
+                            </span>
+
+                        </td>
+
+
+                        <!-- Booking Status -->
+
+                        <td>
+
+                            <span class="badge"
+                                  th:classappend="|badge-${booking.bookingStatus.name().toLowerCase()}|"
+                                  th:text="${booking.bookingStatus}">
+                            </span>
+
+                        </td>
+
+
+                        <!-- Payment Status -->
+
+                        <td>
+
+                            <span class="badge"
+                                  th:classappend="|badge-${booking.paymentStatus.name().toLowerCase()}|"
+                                  th:text="${booking.paymentStatus}">
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+
+            <!-- No Bookings -->
+
+            <div class="empty"
+                 th:if="${#lists.isEmpty(recentBookings)}">
+
+                <p>No recent bookings found.</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
+<!-- 
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -9,7 +327,10 @@
 </head>
 <body>
 
+ -->
+
 <!-- Admin navigation. The other admin pages reuse it: ~{admin/dashboard :: adminNav('requests')} -->
+<!-- 
 <header th:fragment="adminNav(active)" class="admin-bar">
     <span class="brand">FarmShare</span>
     <nav aria-label="Admin">
@@ -67,3 +388,4 @@
 
 </body>
 </html>
+ -->

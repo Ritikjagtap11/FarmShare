@@ -1,4 +1,231 @@
 <!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Equipment | FarmShare</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/farmshare.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/equipment.css}">
+
+</head>
+
+<body>
+
+    <!-- Common Sidebar -->
+
+    <div th:replace="~{equipment/sidebar :: sidebar}">
+    </div>
+
+
+    <!-- Main Content -->
+
+    <div class="content">
+
+
+        <!-- Equipment Form -->
+
+        <div class="form-box">
+
+            <h2>Edit Equipment</h2>
+
+
+            <form th:action="@{/admin/equipment/update/{id}(id=${equipmentId})}"
+                  th:object="${equipment}"
+                  method="post"
+                  novalidate>
+
+
+                <!-- Equipment ID -->
+
+                <label for="equipmentId">
+                    Equipment ID
+                </label>
+
+                <input type="text"
+                       id="equipmentId"
+                       th:value="${equipmentId}"
+                       readonly>
+
+
+                <!-- Equipment Name -->
+
+                <label for="name">
+                    Equipment Name
+                </label>
+
+                <input type="text"
+                       th:field="*{name}"
+                       placeholder="Enter equipment name"
+                       maxlength="100">
+
+                <div class="error"
+                     th:errors="*{name}">
+                </div>
+
+
+                <!-- Equipment Category -->
+
+                <label for="category">
+                    Category
+                </label>
+
+                <select th:field="*{category}">
+
+                    <option value="">
+                        Select Category
+                    </option>
+
+                    <option value="Tractor">
+                        Tractor
+                    </option>
+
+                    <option value="Harvesting">
+                        Harvesting
+                    </option>
+
+                    <option value="Irrigation">
+                        Irrigation
+                    </option>
+
+                    <option value="Tillage">
+                        Tillage
+                    </option>
+
+                    <option value="Sowing">
+                        Sowing
+                    </option>
+
+                    <option value="Spraying">
+                        Spraying
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+                <div class="error"
+                     th:errors="*{category}">
+                </div>
+
+
+                <!-- Description -->
+
+                <label for="description">
+                    Description
+                </label>
+
+                <textarea th:field="*{description}"
+                          rows="4"
+                          maxlength="1000"
+                          placeholder="Enter equipment description"></textarea>
+
+                <div class="error"
+                     th:errors="*{description}">
+                </div>
+
+
+                <!-- Price Per Day -->
+
+                <label for="pricePerDay">
+                    Price Per Day (₹)
+                </label>
+
+                <input type="number"
+                       th:field="*{pricePerDay}"
+                       placeholder="Enter price per day"
+                       min="1"
+                       max="99999999.99"
+                       step="0.01">
+
+                <div class="error"
+                     th:errors="*{pricePerDay}">
+                </div>
+
+
+                <!-- Location -->
+
+                <label for="location">
+                    Location
+                </label>
+
+                <input type="text"
+                       th:field="*{location}"
+                       placeholder="Enter equipment location"
+                       maxlength="100">
+
+                <div class="error"
+                     th:errors="*{location}">
+                </div>
+
+
+                <!-- Availability -->
+
+                <label for="available">
+                    Availability
+                </label>
+
+                <select th:field="*{available}">
+
+                    <option value="true">
+                        Available
+                    </option>
+
+                    <option value="false">
+                        Unavailable
+                    </option>
+
+                </select>
+
+                <div class="error"
+                     th:errors="*{available}">
+                </div>
+
+
+                <!-- Form Buttons -->
+
+                <div class="form-buttons">
+
+                    <button type="submit">
+
+                        Update Equipment
+
+                    </button>
+
+                    <a th:href="@{/admin/equipment}"
+                       class="cancel-btn">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
+<!-- <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
@@ -15,13 +242,13 @@
 </head>
 
 <body>
-
+ -->
     <!-- Fixed Left Sidebar -->
 
-    <div th:replace="~{equipment/sidebar :: sidebar}"></div>
+    <!-- <div th:replace="~{equipment/sidebar :: sidebar}"></div>  -->
 
     <!-- Right Side Content -->
-
+<!-- 
     <div class="content">
 
         <div class="form-box">
@@ -32,18 +259,18 @@
                   th:object="${equipment}"
                   method="post"
                   novalidate>
-
+ -->
                 <!-- Equipment ID -->
-
+<!-- 
                 <label for="equipmentId">Equipment ID</label>
 
                 <input type="text"
                        id="equipmentId"
                        th:value="${equipmentId}"
                        readonly>
-
+ -->
                 <!-- Equipment Name -->
-
+<!-- 
                 <label for="name">Equipment Name</label>
 
                 <input type="text"
@@ -53,9 +280,9 @@
                 <div class="error"
                      th:errors="*{name}">
                 </div>
-
+-->
                 <!-- Category -->
-
+<!-- 
                 <label for="category">Category</label>
 
                 <select th:field="*{category}">
@@ -81,9 +308,9 @@
                 <div class="error"
                      th:errors="*{category}">
                 </div>
-
+-->
                 <!-- Description -->
-
+<!-- 
                 <label for="description">Description</label>
 
                 <textarea th:field="*{description}"
@@ -93,9 +320,9 @@
                 <div class="error"
                      th:errors="*{description}">
                 </div>
-
+ -->
                 <!-- Price Per Day -->
-
+<!-- 
                 <label for="pricePerDay">Price Per Day (₹)</label>
 
                 <input type="number"
@@ -107,9 +334,9 @@
                 <div class="error"
                      th:errors="*{pricePerDay}">
                 </div>
-
+ -->
                 <!-- Location -->
-
+<!-- 
                 <label for="location">Location</label>
 
                 <input type="text"
@@ -119,9 +346,9 @@
                 <div class="error"
                      th:errors="*{location}">
                 </div>
-
+ -->
                 <!-- Availability -->
-
+<!-- 
                 <label for="available">Availability</label>
 
                 <select th:field="*{available}">
@@ -137,9 +364,9 @@
                 </div>
 
                 <br><br>
-
+ -->
                 <!-- Buttons -->
-
+<!-- 
                 <button type="submit">
                     Update Equipment
                 </button>
@@ -157,3 +384,4 @@
 
 </body>
 </html>
+ -->

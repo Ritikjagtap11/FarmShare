@@ -1,4 +1,297 @@
 <!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Rentals | FarmShare</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/farmshare.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin.css}">
+
+</head>
+
+<body>
+
+    <!-- Common Sidebar -->
+
+    <div th:replace="~{equipment/sidebar :: sidebar}">
+    </div>
+
+
+    <!-- Main Content -->
+
+    <div class="content">
+
+        <h1>Manage Rentals</h1>
+
+        <p class="page-description">
+            Manage equipment handover, payments and returns.
+        </p>
+
+
+        <!-- Success Message -->
+
+        <div class="notice success"
+             th:if="${success}"
+             th:text="${success}"
+             role="status">
+        </div>
+
+
+        <!-- Error Message -->
+
+        <div class="notice error"
+             th:if="${error}"
+             th:text="${error}"
+             role="alert">
+        </div>
+
+
+        <!-- Rental Table -->
+
+        <div class="table-box">
+
+            <h3>
+
+                Total Rentals :
+                <span th:text="${#lists.size(rentals)}">
+                    0
+                </span>
+
+            </h3>
+
+
+            <table th:if="${!#lists.isEmpty(rentals)}">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Booking ID</th>
+
+                        <th>Farmer Details</th>
+
+                        <th>Equipment</th>
+
+                        <th>Rental Dates</th>
+
+                        <th>Total Amount</th>
+
+                        <th>Payment Status</th>
+
+                        <th>Booking Status</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr th:each="rental : ${rentals}">
+
+
+                        <!-- Booking ID -->
+
+                        <td th:text="${rental.id}">
+                        </td>
+
+
+                        <!-- Farmer Details -->
+
+                        <td>
+
+                            <strong th:text="${rental.user.name}">
+                            </strong>
+
+                            <small th:text="${rental.user.email}">
+                            </small>
+
+                            <small th:text="${rental.user.phone}">
+                            </small>
+
+                        </td>
+
+
+                        <!-- Equipment Name -->
+
+                        <td th:text="${rental.equipment.name}">
+                        </td>
+
+
+                        <!-- Rental Dates -->
+
+                        <td>
+
+                            <span th:text="${#temporals.format(
+                                rental.startDate,
+                                'dd MMM yyyy')}">
+                            </span>
+
+                            <br>
+
+                            to
+
+                            <br>
+
+                            <span th:text="${#temporals.format(
+                                rental.endDate,
+                                'dd MMM yyyy')}">
+                            </span>
+
+                        </td>
+
+
+                        <!-- Total Amount -->
+
+                        <td class="money">
+
+                            ₹<span th:text="${#numbers.formatDecimal(
+                                rental.totalAmount,
+                                1,
+                                'COMMA',
+                                2,
+                                'POINT')}">
+                            </span>
+
+                        </td>
+
+
+                        <!-- Payment Status -->
+
+                        <td>
+
+                            <span class="badge"
+                                  th:classappend="|badge-${rental.paymentStatus.name().toLowerCase()}|"
+                                  th:text="${rental.paymentStatus}">
+                            </span>
+
+                        </td>
+
+
+                        <!-- Booking Status -->
+
+                        <td>
+
+                            <span class="badge"
+                                  th:classappend="|badge-${rental.bookingStatus.name().toLowerCase()}|"
+                                  th:text="${rental.bookingStatus}">
+                            </span>
+
+                        </td>
+
+
+                        <!-- Rental Actions -->
+
+                        <td>
+
+                            <!-- Confirm Handover -->
+
+                            <form th:if="${rental.bookingStatus.name() == 'ACCEPTED'}"
+
+                                  th:action="@{/admin/rentals/{id}/handover(id=${rental.id})}"
+
+                                  method="post"
+
+                                  class="actions"
+
+                                  onsubmit="return confirm('Are you sure you want to confirm equipment handover?')">
+
+
+                                <!-- Payment Checkbox -->
+
+                                <label class="check"
+                                       th:if="${rental.paymentStatus.name() != 'PAID'}">
+
+                                    <input type="checkbox"
+                                           name="paymentReceived"
+                                           value="true"
+                                           required>
+
+                                    Payment Received
+
+                                </label>
+
+
+                                <!-- Handover Button -->
+
+                                <button type="submit"
+                                        class="approve-btn">
+
+                                    Confirm Handover
+
+                                </button>
+
+                            </form>
+
+
+                            <!-- Confirm Return -->
+
+                            <form th:if="${rental.bookingStatus.name() == 'ACTIVE'}"
+
+                                  th:action="@{/admin/rentals/{id}/return(id=${rental.id})}"
+
+                                  method="post"
+
+                                  onsubmit="return confirm('Are you sure the equipment has been returned?')">
+
+                                <button type="submit"
+                                        class="btn">
+
+                                    Confirm Return
+
+                                </button>
+
+                            </form>
+
+
+                            <!-- Completed Rental -->
+
+                            <span th:if="${rental.bookingStatus.name() == 'COMPLETED'}"
+                                  class="badge badge-completed">
+
+                                Returned
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+
+            <!-- Empty Rental Message -->
+
+            <div class="empty"
+                 th:if="${#lists.isEmpty(rentals)}">
+
+                <p>No rental records found.</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
+<!-- <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -57,7 +350,13 @@
                                    : (${r.bookingStatus.name() == 'ACTIVE'} ? 'Out on rent' : 'Completed')">Status</span>
                 </td>
                 <td>
+                
+-->
+                
                     <!-- ACCEPTED: record payment and hand over -->
+                    
+                    <!-- 
+                    
                     <form th:if="${r.bookingStatus.name() == 'ACCEPTED'}"
                           th:action="@{/admin/rentals/{id}/handover(id=${r.id})}" method="post" class="actions">
                         <label class="check" th:if="${r.paymentStatus.name() != 'PAID'}">
@@ -66,8 +365,13 @@
                         </label>
                         <button type="submit" class="btn">Confirm handover</button>
                     </form>
+                    
+                     -->
 
                     <!-- ACTIVE: record return -->
+                    
+                    <!--  
+                    
                     <form th:if="${r.bookingStatus.name() == 'ACTIVE'}"
                           th:action="@{/admin/rentals/{id}/return(id=${r.id})}" method="post" class="actions">
                         <button type="submit" class="btn">Confirm return</button>
@@ -88,3 +392,4 @@
 
 </body>
 </html>
+-->

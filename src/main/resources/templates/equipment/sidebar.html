@@ -5,25 +5,62 @@
 
     <div th:fragment="sidebar" class="sidebar">
 
-        <h2>FarmShare</h2>
+        <!-- Sidebar Header -->
 
-        <p>Admin Panel</p>
+        <div class="sidebar-header">
+
+            <h2>FarmShare</h2>
+
+            <p>Admin Panel</p>
+
+        </div>
 
         <hr>
+
+        <!-- Navigation Links -->
 
         <a th:href="@{/admin/dashboard}">
             Dashboard
         </a>
 
         <a th:href="@{/admin/equipment/add}">
-            + Add Equipment
+            Add Equipment
         </a>
 
         <a th:href="@{/admin/equipment}">
             Manage Equipment
         </a>
 
+        <a th:href="@{/admin/bookings}">
+            Booking Requests
+        </a>
+
+        <a th:href="@{/admin/rentals}">
+            Manage Rentals
+        </a>
+
+        <a th:href="@{/admin/users}">
+            Manage Users
+        </a>
+
+        <hr>
+
+        <a th:href="@{/}">
+            Visit Website
+        </a>
+
+        <!-- Logout -->
+
+        <form th:action="@{/logout}" method="post">
+
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+
+        </form>
+
     </div>
 
 </body>
+
 </html>

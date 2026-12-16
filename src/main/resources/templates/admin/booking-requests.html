@@ -1,4 +1,230 @@
 <!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Requests | FarmShare</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/farmshare.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin.css}">
+
+</head>
+
+<body>
+
+    <!-- Common Sidebar -->
+
+    <div th:replace="~{equipment/sidebar :: sidebar}">
+    </div>
+
+
+    <!-- Main Content -->
+
+    <div class="content">
+
+        <h1>Booking Requests</h1>
+
+        <p class="page-description">
+            Manage pending equipment booking requests.
+        </p>
+
+
+        <!-- Success Message -->
+
+        <div class="notice success"
+             th:if="${success}"
+             th:text="${success}">
+        </div>
+
+
+        <!-- Error Message -->
+
+        <div class="notice error"
+             th:if="${error}"
+             th:text="${error}">
+        </div>
+
+
+        <!-- Booking Requests Table -->
+
+        <div class="table-box">
+
+            <h3>
+
+                Total Pending Requests :
+                <span th:text="${#lists.size(bookings)}">
+                    0
+                </span>
+
+            </h3>
+
+
+            <table th:if="${!#lists.isEmpty(bookings)}">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Booking ID</th>
+
+                        <th>Farmer Details</th>
+
+                        <th>Equipment</th>
+
+                        <th>Start Date</th>
+
+                        <th>End Date</th>
+
+                        <th>Total Days</th>
+
+                        <th>Total Amount</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr th:each="booking : ${bookings}">
+
+
+                        <!-- Booking ID -->
+
+                        <td th:text="${booking.id}">
+                        </td>
+
+
+                        <!-- Farmer Details -->
+
+                        <td>
+
+                            <strong th:text="${booking.user.name}">
+                            </strong>
+
+                            <small th:text="${booking.user.email}">
+                            </small>
+
+                            <small th:text="${booking.user.phone}">
+                            </small>
+
+                        </td>
+
+
+                        <!-- Equipment Name -->
+
+                        <td th:text="${booking.equipment.name}">
+                        </td>
+
+
+                        <!-- Start Date -->
+
+                        <td th:text="${#temporals.format(
+                            booking.startDate,
+                            'dd MMM yyyy')}">
+                        </td>
+
+
+                        <!-- End Date -->
+
+                        <td th:text="${#temporals.format(
+                            booking.endDate,
+                            'dd MMM yyyy')}">
+                        </td>
+
+
+                        <!-- Total Rental Days -->
+
+                        <td th:text="${booking.endDate.toEpochDay()
+                                      - booking.startDate.toEpochDay()
+                                      + 1}">
+                        </td>
+
+
+                        <!-- Total Amount -->
+
+                        <td class="money">
+
+                            ₹<span th:text="${#numbers.formatDecimal(
+                                booking.totalAmount,
+                                1,
+                                'COMMA',
+                                2,
+                                'POINT')}">
+                            </span>
+
+                        </td>
+
+
+                        <!-- Approve and Reject Buttons -->
+
+                        <td>
+
+                            <form th:action="@{/admin/bookings/{id}/decision(id=${booking.id})}"
+                                  method="post"
+                                  class="actions">
+
+                                <button type="submit"
+                                        name="decision"
+                                        value="ACCEPT"
+                                        class="approve-btn"
+                                        onclick="return confirm('Are you sure you want to approve this booking?')">
+
+                                    Approve
+
+                                </button>
+
+                                <button type="submit"
+                                        name="decision"
+                                        value="REJECT"
+                                        class="reject-btn"
+                                        onclick="return confirm('Are you sure you want to reject this booking?')">
+
+                                    Reject
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+
+            <!-- No Pending Requests -->
+
+            <div class="empty"
+                 th:if="${#lists.isEmpty(bookings)}">
+
+                <p>No pending booking requests found.</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
+<!-- 
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -64,3 +290,4 @@
 
 </body>
 </html>
+ -->
