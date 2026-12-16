@@ -63,17 +63,17 @@
 
                         <td>
 
-                            <span th:if="${equipment.available}"
-                                  style="color:green">
-                                Available
-                            </span>
-
-                            <span th:unless="${equipment.available}"
-                                  style="color:red">
-                                Unavailable
-                            </span>
-
-                        </td>
+						    <span th:if="${equipment.available}"
+						          class="available">
+						        Available
+						    </span>
+						
+						    <span th:unless="${equipment.available}"
+						          class="unavailable">
+						        Unavailable
+						    </span>
+						
+						</td>
 
                         <td>
 
