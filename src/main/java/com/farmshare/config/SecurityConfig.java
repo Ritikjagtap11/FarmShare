@@ -14,6 +14,8 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 import com.farmshare.security.JwtAuthenticationFilter;
 
+import jakarta.servlet.DispatcherType;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 
 @Configuration
@@ -24,61 +26,78 @@ public class SecurityConfig {
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http)
+            throws Exception {
 
         return http
 
-                .authorizeHttpRequests(auth -> auth
+            .authorizeHttpRequests(auth -> auth
 
-                        // Public endpoints
-                        .requestMatchers(
-                                "/",
-                                "/register",
-                                "/login",
-                                "/css/**",
-                                "/js/**",
-                                "/images/**"
-                        ).permitAll()
+                // Error dispatches
+                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
 
-                        // Admin-only endpoints
-                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                // Public pages
+                .requestMatchers(
+                    "/",
+                    "/login",
+                    "/register",
+                    "/error",
+                    "/favicon.ico"
+                ).permitAll()
 
-                        // Equipment: viewing and searching
-                        .requestMatchers(
-                                "/equipment",
-                                "/equipment/",
-                                "/equipment/view/**",
-                                "/equipment/search/**"
-                        ).hasAnyRole("USER", "ADMIN")
+                // Static resources
+                .requestMatchers(
+                    "/css/**",
+                    "/js/**",
+                    "/images/**",
+                    "/webjars/**"
+                ).permitAll()
 
-                        // Equipment: create, update and delete
-                        .requestMatchers(
-                                "/equipment/add",
-                                "/equipment/update/**",
-                                "/equipment/delete/**"
-                        ).hasRole("ADMIN")
+                // Swagger and OpenAPI
+                .requestMatchers(
+                    "/swagger-ui.html",
+                    "/swagger-ui/**",
+                    "/v3/api-docs/**"
+                ).permitAll()
 
-                        // Booking endpoints
-                        .requestMatchers("/bookings/**")
-                        .hasAnyRole("USER", "ADMIN")
+                // Admin-only operations
+                .requestMatchers("/admin/**").hasRole("ADMIN")
 
-                        // User endpoints
-                        .requestMatchers("/user/**")
-                        .hasAnyRole("USER", "ADMIN")
+                // User-only operations
+                .requestMatchers("/user/**").hasRole("USER")
+                .requestMatchers("/bookings/**").hasRole("USER")
 
-                        // All remaining endpoints require login
-                        .anyRequest().authenticated()
-                )
+                // Public marketplace browsing
+                .requestMatchers(
+                    "/equipment",
+                    "/equipment/**",
+                    "/marketplace"
+                ).permitAll()
 
-                .addFilterBefore(
-                        jwtAuthenticationFilter,
-                        UsernamePasswordAuthenticationFilter.class
-                )
+                // All remaining endpoints require authentication
+                .anyRequest().authenticated()
+            )
 
-                // Custom logout controller handles logout
-                .logout(logout -> logout.disable())
+            .exceptionHandling(exceptions -> exceptions
+            	    .authenticationEntryPoint((request, response, authException) ->
+            	        response.sendRedirect(request.getContextPath() + "/login")
+            	    )
+            	    .accessDeniedHandler((request, response, accessDeniedException) ->
+            	        response.sendError(HttpServletResponse.SC_FORBIDDEN)
+            	    )
+            	)
 
-                .build();
+            // JWT authentication
+            .addFilterBefore(
+                jwtAuthenticationFilter,
+                UsernamePasswordAuthenticationFilter.class
+            )
+
+            // Custom controller handles logout
+            .logout(logout -> logout.disable())
+
+            // Keep CSRF protection enabled
+            .build();
     }
 
     @Bean

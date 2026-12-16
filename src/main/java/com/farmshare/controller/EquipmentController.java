@@ -74,7 +74,7 @@ public class EquipmentController {
     // 4. Display Edit Equipment Form
     @GetMapping("/edit/{id}")
     public String showEditEquipmentForm(
-            @PathVariable("id") Long id,
+            @PathVariable() Long id,
             Model map) {
 
         // Get existing equipment details
@@ -103,7 +103,7 @@ public class EquipmentController {
     // 5. Update Equipment
     @PostMapping("/update/{id}")
     public String updateEquipment(
-            @PathVariable("id") Long id,
+            @PathVariable() Long id,
             @Valid @ModelAttribute("equipment")
             EquipmentRequestDTO equipmentDTO,
             BindingResult result,
@@ -131,7 +131,7 @@ public class EquipmentController {
     // 6. Delete Equipment
     @PostMapping("/delete/{id}")
     public String deleteEquipment(
-            @PathVariable("id") Long id,
+            @PathVariable() Long id,
             RedirectAttributes flashMap) {
 
         try {

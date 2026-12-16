@@ -83,16 +83,17 @@ public class BookingService {
         return bookingRepository.save(booking);
     }
 
+
     // List all bookings of the logged-in user
+    @Transactional(readOnly = true)
     public List<Booking> getUserBookings(String userEmail) {
-        User user = userRepository.findByEmail(userEmail)
-                .orElseThrow(() -> new IllegalArgumentException("User not found."));
-        return bookingRepository.findByUser_Id(user.getId());
+        return bookingRepository.findByUser_Email(userEmail);
     }
+
 
     // Get details of a specific booking owned by the logged-in user
     public Booking getBookingDetailsForUser(Long bookingId, String userEmail) {
-        Booking booking = bookingRepository.findById(bookingId)
+    	Booking booking = bookingRepository.findWithDetailsById(bookingId)
                 .orElseThrow(() -> new IllegalArgumentException("Booking not found with ID: " + bookingId));
 
         if (!booking.getUser().getEmail().equalsIgnoreCase(userEmail)) {

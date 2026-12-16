@@ -19,6 +19,8 @@
         .alert-error { background: #fdecea; color: #b71c1c; padding: 12px; border-radius: 4px; margin-bottom: 16px; }
         .btn-view { background: #1976d2; color: #fff; padding: 6px 12px; text-decoration: none; border-radius: 4px; font-size: 13px; }
     </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/farmshare.css}">
 </head>
 <body>
 
@@ -49,13 +51,15 @@
         </thead>
         <tbody>
             <tr th:each="b : ${bookings}">
-                <td th:text="'#' + ${b.id}">#1</td>
+                <td th:text="|#${b.id}|">#1</td>
                 <td th:text="${b.equipment.name}">Tractor</td>
                 <td th:text="${b.startDate}">2026-12-16</td>
                 <td th:text="${b.endDate}">2026-12-18</td>
-                <td th:text="'Rs. ' + ${b.totalAmount}">Rs. 4500.00</td>
+                <td th:text="|Rs. ${b.totalAmount}|">Rs. 4500.00</td>
                 <td>
-                    <span class="badge" th:classappend="'badge-' + ${b.bookingStatus}" th:text="${b.bookingStatus}">PENDING</span>
+                    <span class="badge"
+      th:classappend="|badge-${b.bookingStatus}|"
+      th:text="${b.bookingStatus}">PENDING</span>
                 </td>
                 <td th:text="${b.paymentStatus}">PENDING</td>
                 <td>

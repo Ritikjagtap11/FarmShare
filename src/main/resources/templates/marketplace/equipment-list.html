@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
 	<meta charset="UTF-8">
 	<title>FarmShare - Equipment</title>
 	<link rel="stylesheet" th:href="@{/css/style.css}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/farmshare.css}">
 </head>
 <body>
 
 <div th:replace="~{common/navbar :: navbar}"></div>
+<main class="market">
 
 	<h1>Available Farm Equipment</h1>
 	
-	<form th:action="@{/equipment/search}" method="get">
+	<form class="search-form" th:action="@{/equipment/search}" method="get">
 	
 		<input type="text"
 				name="name"
@@ -27,20 +30,21 @@
 	
 	<h3>Browse by Category</h3>
 	
-	<a th:herf="@{/equipment}">All Equipment</a>
+	<a th:href="@{/equipment}">All Equipment</a>
 	
-	<a th:herf="@{/equipment/category/Machinery}">Machinery</a>
+	<a th:href="@{/equipment/category/Machinery}">Machinery</a>
 	
-	<a th:herf="@{//equipment/category/Irrigation}">Irrigation</a>
+	<a th:href="@{/equipment/category/Irrigation}">Irrigation</a>
 	
-	<a th:herf="@{//equipment/category/Farming}">Farming</a>
+	<a th:href="@{/equipment/category/Farming}">Farming</a>
 	
 	<h3 th:if="${selectCategory != null}"
-		th:test="'Category: '+${selectCategory}">
+		th:text="'Category: '+${selectCategory}">
 	</h3>
 	
 	
-	<div th:each="equipment : ${equipmentList}">
+	<div class="equipment-grid">
+    <div class="equipment-card" th:each="equipment : ${equipmentList}">
 	
 		<h2 th:text="${equipment.name}"></h2>
 		<p th:text="${equipment.category}"></p>
@@ -51,11 +55,13 @@
 		
 		<p th:text="${equipment.location}"></p>
 		
-		<a th:href="@{/equipment/id{id}(id=${equipment.id})}">View Details</a>
+		<a th:href="@{/equipment/{id}(id=${equipment.id})}">View Details</a>
 		
 		<hr>
 	</div>
 	
+</div>
+</main>
 <div th:replace="~{common/footer :: footer}"></div>	
 	
 </body>

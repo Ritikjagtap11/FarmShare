@@ -1,0 +1,117 @@
+/* 1. FarmShare palette and existing admin variables */
+:root {
+  --green: #5C8A2B;
+  --lime: #A9D64A;
+  --yellow: #FFE066;
+  --orange: #FF9B4D;
+  --field: #496B1D;
+  --field-soft: #EEF7D8;
+  --wheat: var(--lime);
+  --paper: #FDFAF1;
+  --surface: #FFFDF8;
+  --ink: #102E18;
+  --muted: #50604B;
+  --line: #DADDCB;
+  --ok-soft: #D5F1A6;
+  --bs-success-rgb: 73,107,29;
+  --bs-light-rgb: 253,250,241;
+}
+body, body.bg-light {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+h1, h2, h3, .content h2, .form-box h2, .table-box h3, label, td {
+  color: var(--ink);
+}
+a { color: var(--field); }
+nav, footer, .sidebar, .admin-bar, .card-header.bg-success {
+  background-color: var(--field);
+  color: white;
+}
+nav h2, nav a, footer a, .sidebar h2, .admin-bar nav a, .link-button {
+  color: white;
+}
+nav a:hover, .sidebar p, .panel.lead a { color: var(--yellow); }
+.sidebar { border-color: var(--lime); }
+.sidebar a:hover, .sidebar .active, .admin-bar nav a.is-current {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* 2. Forms and actions */
+input:not([type=checkbox]):not([type=radio]), select, textarea {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 10px;
+  color: var(--ink);
+}
+input[readonly], .equip-summary { background: var(--field-soft); }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.btn, .btn.btn-success, .btn-primary, .form-box button, .search-form button {
+  background: var(--orange);
+  color: var(--ink);
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.btn:hover, .btn.btn-success:hover, .btn-primary:hover,
+.form-box button:hover, .search-form button:hover {
+  background: #F78A28;
+  color: var(--ink);
+}
+.cancel-btn, .btn-back, .btn-secondary {
+  background: var(--surface);
+  border: 1px solid var(--field);
+  color: var(--ink);
+}
+.cancel-btn:hover, .btn-back:hover { background: var(--field-soft); }
+.delete-btn, .btn-danger { background: #AC3426; color: white; }
+.error { color: #AC3426; }
+
+/* 3. Cards and marketplace */
+.form-box, .table-box, .equipment-card, .booking-container, .details-card,
+.panel:not(.lead), .table-wrap, .card {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: 0 4px 14px rgb(40 65 15 / 9%);
+  border-radius: 12px;
+}
+.form-box, .table-box { border-top-color: var(--green); }
+.market { width: min(1100px, 92%); margin: 32px auto; }
+.market .equipment-card hr { display: none; }
+.market .equipment-card { overflow-wrap: anywhere; }
+.market .search-form input { min-width: 0; }
+.market > a:not(.btn), .equipment-card a, .btn-view, .edit-btn {
+  display: inline-block;
+  border-radius: 8px;
+  background: var(--lime);
+  color: var(--ink);
+  padding: 8px 14px;
+  margin: 4px 0;
+  text-decoration: none;
+  font-weight: 600;
+}
+.market > a:not(.btn) { background: var(--field-soft); }
+.market > a:not(.btn):hover, .equipment-card a:hover, .btn-view:hover, .edit-btn:hover {
+  background: var(--field);
+  color: white;
+}
+
+/* 4. Bookings, equipment and admin */
+th { background: var(--field); color: white; }
+.table-success { --bs-table-bg: var(--field-soft); --bs-table-color: var(--ink); }
+tbody tr:nth-child(even) { background: var(--paper); }
+tbody tr:hover { background: var(--field-soft); }
+.success, .alert-success, .available, .badge-accepted, .badge-ACCEPTED,
+.badge-completed, .badge-COMPLETED, .badge-paid, .badge-active, .badge-ACTIVE {
+  background: var(--ok-soft);
+  color: var(--ink);
+  border-color: var(--green);
+}
+.badge-pending, .badge-PENDING { background: var(--yellow); color: var(--ink); }
+.cost-box { background: #FFF5C6; border-color: var(--yellow); }
+.unavailable { background: #FFD8A8; color: var(--ink); }

@@ -5,10 +5,13 @@
     <meta charset="UTF-8">
     <title>Equipment Details - FarmShare</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/farmshare.css}">
 </head>
 <body>
 
 	<div th:replace="~{common/navbar :: navbar}"></div>
+<main class="market">
 
     <h1>Equipment Details</h1>
 
@@ -40,12 +43,12 @@
     </p>
 
     <a th:if="${equipment.available}"
-       th:href="@{/bookings/new/{id}(id=${equipment.id})}"
+        th:href="@{/bookings/new/{equipmentId}(equipmentId=${equipment.id})}"
        class="btn">
         Book Now
     </a>
     
-    <p>Currently Unavailable</p>
+    <p th:unless="${equipment.available}">Currently Unavailable</p>
 
     <br><br>
 
@@ -53,6 +56,7 @@
         Back to Equipment List
     </a>
 
+</main>
 <div th:replace="~{common/footer :: footer}"></div>
 
 </body>
