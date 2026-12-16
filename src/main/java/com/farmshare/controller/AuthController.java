@@ -159,10 +159,10 @@ public String login(
 	    return "admin/users";
 	}
 	
-	@GetMapping("/admin/dashboard")
-	public String adminDashboard() {
-	    return "admin/dashboard";
-	}
+//	@GetMapping("/admin/dashboard")
+//	public String adminDashboard() {
+//	    return "admin/dashboard";
+//	}
 
 	@GetMapping("/user/dashboard")
 	public String userDashboard() {

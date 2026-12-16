@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | FarmShare Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+
+<!-- Admin navigation. The other admin pages reuse it: ~{admin/dashboard :: adminNav('requests')} -->
+<header th:fragment="adminNav(active)" class="admin-bar">
+    <span class="brand">FarmShare</span>
+    <nav aria-label="Admin">
+        <a th:href="@{/admin/dashboard}" th:classappend="${active == 'dashboard'} ? 'is-current'">Dashboard</a>
+        <a th:href="@{/admin/bookings}" th:classappend="${active == 'requests'} ? 'is-current'">Booking requests</a>
+        <a th:href="@{/admin/rentals}" th:classappend="${active == 'rentals'} ? 'is-current'">Rentals</a>
+        <a th:href="@{/admin/equipment}">Equipment</a>
+        <a th:href="@{/admin/users}">Users</a>
+    </nav>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="link-button">Log out</button>
+    </form>
+</header>
+
+<main class="page">
+    <h1>Dashboard</h1>
+    <p class="intro">What needs your attention today, and how the rental business is doing.</p>
+
+    <section class="attention" aria-label="Needs attention">
+        <div class="panel lead">
+            <p class="label">Requests waiting for a decision</p>
+            <p class="count" th:text="${stats.pending()}">0</p>
+            <p class="hint">Approving rechecks the dates against accepted and active rentals.</p>
+            <a class="more" th:href="@{/admin/bookings}">Review requests</a>
+        </div>
+        <div class="panel">
+            <p class="label">Ready for handover</p>
+            <p class="count" th:text="${stats.accepted()}">0</p>
+            <p class="hint">Accepted bookings waiting for payment and pickup.</p>
+            <a class="more" th:href="@{/admin/rentals}">Open rentals</a>
+        </div>
+        <div class="panel">
+            <p class="label">Out on rent</p>
+            <p class="count" th:text="${stats.active()}">0</p>
+            <p class="hint">Equipment handed over and not yet returned.</p>
+            <a class="more" th:href="@{/admin/rentals}">Record a return</a>
+        </div>
+    </section>
+
+    <section class="summary" aria-label="Totals">
+        <div class="panel">
+            <p class="label">Completed rentals</p>
+            <p class="count" th:text="${stats.completed()}">0</p>
+        </div>
+        <div class="panel">
+            <p class="label">All bookings</p>
+            <p class="count" th:text="${stats.total()}">0</p>
+        </div>
+        <div class="panel">
+            <p class="label">Payments recorded</p>
+            <p class="count">Rs. <span th:text="${#numbers.formatDecimal(stats.paidRevenue(), 1, 'COMMA', 2, 'POINT')}">0.00</span></p>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

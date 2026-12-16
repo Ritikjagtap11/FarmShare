@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Booking requests | FarmShare Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+
+<header th:replace="~{admin/dashboard :: adminNav('requests')}"></header>
+
+<main class="page">
+    <h1>Booking requests</h1>
+    <p class="intro">Approve or reject each pending request. Approval is blocked if the dates clash with an accepted or active rental for the same equipment.</p>
+
+    <div class="notice success" th:if="${success}" th:text="${success}" role="status"></div>
+    <div class="notice error" th:if="${error}" th:text="${error}" role="alert"></div>
+
+    <div class="table-wrap">
+        <table th:if="${!#lists.isEmpty(bookings)}">
+            <thead>
+            <tr>
+                <th>Request</th>
+                <th>Farmer</th>
+                <th>Equipment</th>
+                <th>Rental dates</th>
+                <th>Total</th>
+                <th>Decision</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="b : ${bookings}">
+                <td th:text="'#' + ${b.id}">#1</td>
+                <td>
+                    <span th:text="${b.user.name}">Farmer name</span>
+                    <small th:text="${b.user.email}">email</small>
+                    <small th:text="${b.user.phone}">phone</small>
+                </td>
+                <td th:text="${b.equipment.name}">Tractor</td>
+                <td>
+                    <span th:text="${#temporals.format(b.startDate, 'dd MMM yyyy')}">01 Jan 2027</span>
+                    to <span th:text="${#temporals.format(b.endDate, 'dd MMM yyyy')}">03 Jan 2027</span>
+                    <small th:text="${T(java.time.temporal.ChronoUnit).DAYS.between(b.startDate, b.endDate) + 1} + ' days'">3 days</small>
+                </td>
+                <td class="money">Rs. <span th:text="${#numbers.formatDecimal(b.totalAmount, 1, 'COMMA', 2, 'POINT')}">4,500.00</span></td>
+                <td>
+                    <form th:action="@{/admin/bookings/{id}/decision(id=${b.id})}" method="post" class="actions">
+                        <button type="submit" name="decision" value="ACCEPT" class="btn">Approve</button>
+                        <button type="submit" name="decision" value="REJECT" class="btn secondary">Reject</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="empty" th:if="${#lists.isEmpty(bookings)}">
+            <p>No requests are waiting for a decision.</p>
+            <a th:href="@{/admin/rentals}">Go to rentals</a>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

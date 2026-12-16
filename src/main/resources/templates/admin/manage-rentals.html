@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rentals | FarmShare Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+
+<header th:replace="~{admin/dashboard :: adminNav('rentals')}"></header>
+
+<main class="page">
+    <h1>Rentals</h1>
+    <p class="intro">Hand over accepted bookings once payment is received, and record the return when the equipment comes back.</p>
+
+    <div class="notice success" th:if="${success}" th:text="${success}" role="status"></div>
+    <div class="notice error" th:if="${error}" th:text="${error}" role="alert"></div>
+
+    <div class="table-wrap">
+        <table th:if="${!#lists.isEmpty(rentals)}">
+            <thead>
+            <tr>
+                <th>Booking</th>
+                <th>Farmer</th>
+                <th>Equipment</th>
+                <th>Rental dates</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${rentals}">
+                <td th:text="'#' + ${r.id}">#1</td>
+                <td>
+                    <span th:text="${r.user.name}">Farmer name</span>
+                    <small th:text="${r.user.phone}">phone</small>
+                </td>
+                <td th:text="${r.equipment.name}">Tractor</td>
+                <td>
+                    <span th:text="${#temporals.format(r.startDate, 'dd MMM yyyy')}">01 Jan 2027</span>
+                    to <span th:text="${#temporals.format(r.endDate, 'dd MMM yyyy')}">03 Jan 2027</span>
+                </td>
+                <td class="money">Rs. <span th:text="${#numbers.formatDecimal(r.totalAmount, 1, 'COMMA', 2, 'POINT')}">4,500.00</span></td>
+                <td>
+                    <span class="badge"
+                          th:classappend="'badge-' + ${r.paymentStatus.name().toLowerCase()}"
+                          th:text="${r.paymentStatus.name() == 'PAID'} ? 'Paid' : 'Payment pending'">Payment pending</span>
+                </td>
+                <td>
+                    <span class="badge"
+                          th:classappend="'badge-' + ${r.bookingStatus.name().toLowerCase()}"
+                          th:text="${r.bookingStatus.name() == 'ACCEPTED'} ? 'Awaiting handover'
+                                   : (${r.bookingStatus.name() == 'ACTIVE'} ? 'Out on rent' : 'Completed')">Status</span>
+                </td>
+                <td>
+                    <!-- ACCEPTED: record payment and hand over -->
+                    <form th:if="${r.bookingStatus.name() == 'ACCEPTED'}"
+                          th:action="@{/admin/rentals/{id}/handover(id=${r.id})}" method="post" class="actions">
+                        <label class="check" th:if="${r.paymentStatus.name() != 'PAID'}">
+                            <input type="checkbox" name="paymentReceived" value="true">
+                            Payment received
+                        </label>
+                        <button type="submit" class="btn">Confirm handover</button>
+                    </form>
+
+                    <!-- ACTIVE: record return -->
+                    <form th:if="${r.bookingStatus.name() == 'ACTIVE'}"
+                          th:action="@{/admin/rentals/{id}/return(id=${r.id})}" method="post" class="actions">
+                        <button type="submit" class="btn">Confirm return</button>
+                    </form>
+
+                    <span th:if="${r.bookingStatus.name() == 'COMPLETED'}">Returned</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="empty" th:if="${#lists.isEmpty(rentals)}">
+            <p>No accepted or active rentals yet.</p>
+            <a th:href="@{/admin/bookings}">Review booking requests</a>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
