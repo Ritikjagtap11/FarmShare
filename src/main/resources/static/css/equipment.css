@@ -1,0 +1,336 @@
+/* Common Styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f1e8d7;
+    color: #584c33;
+}
+
+
+/* Fixed Left Sidebar */
+
+.sidebar {
+    width: 230px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #657429;
+    padding: 20px;
+    overflow-y: auto;
+    border-right: 4px solid #bd9e4b;
+}
+
+.sidebar h2 {
+    color: #f1e8d7;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.sidebar p {
+    color: #edd172;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.sidebar hr {
+    border: none;
+    border-top: 1px solid #d4bd93;
+    margin-bottom: 25px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: white;
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.sidebar a:hover {
+    background-color: #d6cd41;
+    color: #584c33;
+}
+
+.sidebar .active {
+    background-color: #edd172;
+    color: #584c33;
+    font-weight: bold;
+}
+
+
+/* Right Side Content */
+
+.content {
+    margin-left: 230px;
+    padding: 35px;
+}
+
+.content h2 {
+    color: #584c33;
+    margin-bottom: 25px;
+}
+
+
+/* Equipment Form */
+
+.form-box {
+    max-width: 550px;
+    margin: 20px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    border-top: 5px solid #657429;
+    box-shadow: 0 4px 12px rgba(88, 76, 51, 0.15);
+}
+
+.form-box h2 {
+    text-align: center;
+    margin-top: 0;
+    color: #657429;
+}
+
+
+/* Form Labels */
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #584c33;
+}
+
+
+/* Input Fields */
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d4bd93;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: #584c33;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #657429;
+    border-color: #bdbe14;
+    box-shadow: 0 0 5px #d6cd41;
+}
+
+input[readonly] {
+    background-color: #c3d3d8;
+    color: #584c33;
+    font-weight: bold;
+}
+
+textarea {
+    resize: vertical;
+}
+
+
+/* Save and Update Buttons */
+
+button {
+    background-color: #ca4e0c;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #584c33;
+}
+
+
+/* Cancel Button */
+
+.cancel-btn {
+    text-decoration: none;
+    color: #584c33;
+    background-color: #f1e8d7;
+    border: 1px solid #9e7f3b;
+    padding: 10px 18px;
+    border-radius: 6px;
+    margin-left: 10px;
+    display: inline-block;
+    font-size: 14px;
+}
+
+.cancel-btn:hover {
+    background-color: #d4bd93;
+    color: #584c33;
+}
+
+
+/* Equipment Table Container */
+
+.table-box {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    border-top: 5px solid #657429;
+    box-shadow: 0 4px 12px rgba(88, 76, 51, 0.15);
+    overflow-x: auto;
+}
+
+.table-box h3 {
+    color: #657429;
+    margin-top: 0;
+}
+
+
+/* Equipment Table */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background-color: #d4bd93;
+    color: #584c33;
+    padding: 16px;
+    text-align: center;
+    font-size: 15px;
+}
+
+td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #f1e8d7;
+    color: #584c33;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #faf7f0;
+}
+
+tbody tr:hover {
+    background-color: #f1e8d7;
+}
+
+
+/* Edit Button */
+
+.edit-btn {
+    text-decoration: none;
+    color: white;
+    background-color: #657429;
+    padding: 8px 14px;
+    border-radius: 5px;
+    display: inline-block;
+    font-size: 14px;
+}
+
+.edit-btn:hover {
+    background-color: #584c33;
+}
+
+
+/* Delete Button */
+
+.delete-btn {
+    background-color: #ca4e0c;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.delete-btn:hover {
+    background-color: #584c33;
+}
+
+
+/* Availability Status */
+
+.available {
+    background-color: #657429;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 13px;
+    display: inline-block;
+}
+
+.unavailable {
+    background-color: #ca4e0c;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 13px;
+    display: inline-block;
+}
+
+
+/* Validation Error Messages */
+
+.error {
+    color: #ca4e0c;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+
+/* Success Message */
+
+.success {
+    background-color: #f1e8d7;
+    color: #584c33;
+    padding: 12px;
+    border-left: 5px solid #939c1f;
+    border-radius: 5px;
+}
+
+
+/* Responsive Layout */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 170px;
+        padding: 12px;
+    }
+
+    .sidebar h2 {
+        font-size: 22px;
+    }
+
+    .sidebar a {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .content {
+        margin-left: 170px;
+        padding: 15px;
+    }
+
+    .form-box {
+        padding: 20px;
+    }
+
+    .table-box {
+        padding: 15px;
+    }
+}

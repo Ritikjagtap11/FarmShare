@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+    <div th:fragment="sidebar" class="sidebar">
+
+        <h2>FarmShare</h2>
+
+        <p>Admin Panel</p>
+
+        <hr>
+
+        <a th:href="@{/admin/dashboard}">
+            Dashboard
+        </a>
+
+        <a th:href="@{/admin/equipment/add}">
+            + Add Equipment
+        </a>
+
+        <a th:href="@{/admin/equipment}">
+            Manage Equipment
+        </a>
+
+    </div>
+
+</body>
+</html>
