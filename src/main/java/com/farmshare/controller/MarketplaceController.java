@@ -62,7 +62,7 @@ public class MarketplaceController {
 		return "marketplace/equipment-details";
 	}
 	
-	@GetMapping("/")
+	@GetMapping("/marketplace")
 	public String showHome(Model model) {
 		
 		model.addAttribute("equipmentList",
