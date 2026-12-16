@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<nav th:fragment="navbar">
+
+    <h2>FarmShare</h2>
+
+    <a th:href="@{/}">Home</a>
+
+    <a th:href="@{/equipment}">
+        Browse Equipment
+    </a>
+
+    <a th:href="@{/bookings/my}">
+        My Bookings
+    </a>
+
+    <a th:href="@{/login}">
+        Login
+    </a>
+
+</nav>
+
+</body>
+</html>

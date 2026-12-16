@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>FarmShare - Equipment</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{common/navbar :: navbar}"></div>
+
+	<h1>Available Farm Equipment</h1>
+	
+	<form th:action="@{/equipment/search}" method="get">
+	
+		<input type="text"
+				name="name"
+				placeholder="Search equipment..."
+				required>
+			
+		<button type="submit">Search</button>		
+	</form>
+	
+	<p th:if="${equipmentList == null or #lists.isEmpty(equipmentList)}">
+	No equipment found
+	</p>
+	
+	<h3>Browse by Category</h3>
+	
+	<a th:herf="@{/equipment}">All Equipment</a>
+	
+	<a th:herf="@{/equipment/category/Machinery}">Machinery</a>
+	
+	<a th:herf="@{//equipment/category/Irrigation}">Irrigation</a>
+	
+	<a th:herf="@{//equipment/category/Farming}">Farming</a>
+	
+	<h3 th:if="${selectCategory != null}"
+		th:test="'Category: '+${selectCategory}">
+	</h3>
+	
+	
+	<div th:each="equipment : ${equipmentList}">
+	
+		<h2 th:text="${equipment.name}"></h2>
+		<p th:text="${equipment.category}"></p>
+		<p th:text="${equipment.description}"></p>
+		<p>
+			Price per day:<span th:text="${equipment.pricePerDay}"></span>
+		</p>
+		
+		<p th:text="${equipment.location}"></p>
+		
+		<a th:href="@{/equipment/id{id}(id=${equipment.id})}">View Details</a>
+		
+		<hr>
+	</div>
+	
+<div th:replace="~{common/footer :: footer}"></div>	
+	
+</body>
+</html>
+
+
+
+

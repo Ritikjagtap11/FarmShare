@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Equipment Details - FarmShare</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+	<div th:replace="~{common/navbar :: navbar}"></div>
+
+    <h1>Equipment Details</h1>
+
+    <h2 th:text="${equipment.name}"></h2>
+
+    <p>
+        Category:
+        <span th:text="${equipment.category}"></span>
+    </p>
+
+    <p>
+        Description:
+        <span th:text="${equipment.description}"></span>
+    </p>
+
+    <p>
+        Price per Day: Rs.
+        <span th:text="${equipment.pricePerDay}"></span>
+    </p>
+
+    <p>
+        Location:
+        <span th:text="${equipment.location}"></span>
+    </p>
+
+    <p>
+        Status:
+        <span th:text="${equipment.available} ? 'Available' : 'Unavailable'"></span>
+    </p>
+
+    <a th:if="${equipment.available}"
+       th:href="@{/bookings/new/{id}(id=${equipment.id})}"
+       class="btn">
+        Book Now
+    </a>
+
+    <br><br>
+
+    <a th:href="@{/equipment}">
+        Back to Equipment List
+    </a>
+
+<div th:replace="~{common/footer :: footer}"></div>
+
+</body>
+</html>

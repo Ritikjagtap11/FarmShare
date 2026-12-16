@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/style.css}">      
+
+    <title>FarmShare - Home</title>
+</head>
+
+<body>
+
+<div th:replace="~{common/navbar :: navbar}"></div>
+
+    <h1>Welcome to FarmShare</h1>
+
+    <p>
+        Rent agricultural equipment easily
+        and affordably.
+    </p>
+
+    <a th:href="@{/equipment}">
+        Browse Equipment
+    </a>
+
+    <hr>
+
+    <h2>Browse by Category</h2>
+
+    <a th:href="@{/equipment/category/Machinery}">
+        Machinery
+    </a>
+
+    <a th:href="@{/equipment/category/Irrigation}">
+        Irrigation
+    </a>
+
+    <a th:href="@{/equipment/category/Farming}">
+        Farming
+    </a>
+
+    <hr>
+
+    <h2>Available Equipment</h2>
+
+    <p th:if="${#lists.isEmpty(equipmentList)}">
+        No equipment available currently.
+    </p>
+
+    <div th:each="equipment : ${equipmentList}">
+
+        <h3 th:text="${equipment.name}"></h3>
+
+        <p>
+            Price per day: Rs.
+            <span th:text="${equipment.pricePerDay}">
+            </span>
+        </p>
+
+        <p th:text="${equipment.location}"></p>
+
+        <a th:href="@{/equipment/{id}(id=${equipment.id})}">
+            View Details
+        </a>
+
+        <hr>
+
+    </div>
+
+<div th:replace="~{common/footer :: footer}"></div>
+
+</body>
+</html>
