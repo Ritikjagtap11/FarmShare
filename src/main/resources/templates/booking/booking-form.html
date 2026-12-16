@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Equipment - FarmShare</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .booking-container { max-width: 650px; margin: 30px auto; padding: 24px; border: 1px solid #ddd; border-radius: 8px; background: #fff; }
+        .equip-summary { background: #f8f9fa; padding: 15px; border-radius: 6px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 6px; }
+        .form-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .cost-box { background: #eef7ee; border: 1px solid #b7dfb7; padding: 14px; border-radius: 6px; margin-bottom: 20px; }
+        .alert-error { background: #fdecea; color: #b71c1c; padding: 12px; border-radius: 4px; margin-bottom: 16px; }
+        .btn-primary { background: #2e7d32; color: #fff; border: none; padding: 12px 20px; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        .btn-secondary { display: inline-block; margin-left: 10px; color: #555; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{common/navbar :: navbar}"></div>
+
+<div class="booking-container">
+    <h2>Request Equipment Rental</h2>
+
+    <div th:if="${errorMessage}" class="alert-error" th:text="${errorMessage}"></div>
+
+    <div class="equip-summary">
+        <h3 th:text="${equipment.name}">Tractor</h3>
+        <p><strong>Category:</strong> <span th:text="${equipment.category}">Category</span></p>
+        <p><strong>Location:</strong> <span th:text="${equipment.location}">Location</span></p>
+        <p><strong>Daily Rate:</strong> Rs. <span id="dailyRate" th:text="${equipment.pricePerDay}">1500.00</span> / day</p>
+    </div>
+
+    <form th:action="@{/bookings/create}" method="post">
+        <input type="hidden" name="equipmentId" th:value="${equipment.id}">
+
+        <div class="form-group">
+            <label for="startDate">Start Date (Inclusive)</label>
+            <input type="date" id="startDate" name="startDate" th:min="${today}" required onchange="calculateEstimate()">
+        </div>
+
+        <div class="form-group">
+            <label for="endDate">End Date (Inclusive)</label>
+            <input type="date" id="endDate" name="endDate" th:min="${today}" required onchange="calculateEstimate()">
+        </div>
+
+        <div class="cost-box">
+            <p><strong>Inclusive Rental Days:</strong> <span id="totalDays">0</span></p>
+            <p><strong>Estimated Total Amount:</strong> Rs. <span id="totalAmount">0.00</span></p>
+        </div>
+
+        <button type="submit" class="btn-primary">Submit Booking Request</button>
+        <a th:href="@{/equipment/{id}(id=${equipment.id})}" class="btn-secondary">Cancel</a>
+    </form>
+</div>
+
+<div th:replace="~{common/footer :: footer}"></div>
+
+<script>
+    function calculateEstimate() {
+        const startVal = document.getElementById('startDate').value;
+        const endVal = document.getElementById('endDate').value;
+        const rate = parseFloat(document.getElementById('dailyRate').innerText) || 0;
+
+        if (startVal) {
+            document.getElementById('endDate').min = startVal;
+        }
+
+        if (startVal && endVal) {
+            const start = new Date(startVal);
+            const end = new Date(endVal);
+            if (end >= start) {
+                const diffTime = end.getTime() - start.getTime();
+                const days = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
+                document.getElementById('totalDays').innerText = days;
+                document.getElementById('totalAmount').innerText = (days * rate).toFixed(2);
+                return;
+            }
+        }
+        document.getElementById('totalDays').innerText = '0';
+        document.getElementById('totalAmount').innerText = '0.00';
+    }
+</script>
+
+</body>
+</html>
