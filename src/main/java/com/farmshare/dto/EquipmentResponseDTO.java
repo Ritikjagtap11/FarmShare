@@ -28,5 +28,7 @@ public class EquipmentResponseDTO {
     private String location;
 
     private Boolean available;
+    
+    private String imageUrl;
 
 }

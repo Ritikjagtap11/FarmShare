@@ -22,18 +22,21 @@ public class EquipmentServiceImpl implements EquipmentService {
     private final EquipmentRepository equipmentRepository;
 
     private final BookingRepository bookingRepository;
+    
+    private final CloudinaryImageService cloudinaryImageService;
 
     // 1. Add Equipment
     @Override
-    public EquipmentResponseDTO addEquipment(
-            EquipmentRequestDTO equipmentDTO) {
+    public EquipmentResponseDTO addEquipment(EquipmentRequestDTO dto) {
 
         Equipment equipment = new Equipment();
 
-        mapToEntity(equipmentDTO, equipment);
+        mapToEntity(dto, equipment);
 
-        Equipment savedEquipment =
-                equipmentRepository.save(equipment);
+        String imageUrl = cloudinaryImageService.uploadImage(dto.getImage());
+        equipment.setImageUrl(imageUrl);
+
+        Equipment savedEquipment = equipmentRepository.save(equipment);
 
         return mapToDTO(savedEquipment);
     }
@@ -61,15 +64,21 @@ public class EquipmentServiceImpl implements EquipmentService {
 
     // 4. Update Equipment
     @Override
-    public EquipmentResponseDTO updateEquipment(
-            Long id, EquipmentRequestDTO equipmentDTO) {
+    public EquipmentResponseDTO updateEquipment(Long id, EquipmentRequestDTO dto) {
 
         Equipment equipment = findEquipmentById(id);
 
-        mapToEntity(equipmentDTO, equipment);
+        mapToEntity(dto, equipment);
 
-        // Hibernate Automatic Dirty Checking
-        return mapToDTO(equipment);
+        // Replace image only when admin selects a new one
+        if (dto.getImage() != null && !dto.getImage().isEmpty()) {
+            String imageUrl = cloudinaryImageService.uploadImage(dto.getImage());
+            equipment.setImageUrl(imageUrl);
+        }
+
+        Equipment updatedEquipment = equipmentRepository.save(equipment);
+
+        return mapToDTO(updatedEquipment);
     }
 
     // 5. Delete Equipment
@@ -114,8 +123,7 @@ public class EquipmentServiceImpl implements EquipmentService {
     }
 
     // Entity to ResponseDTO
-    private EquipmentResponseDTO mapToDTO(
-            Equipment equipment) {
+    private EquipmentResponseDTO mapToDTO(Equipment equipment) {
 
         return new EquipmentResponseDTO(
                 equipment.getId(),
@@ -124,7 +132,8 @@ public class EquipmentServiceImpl implements EquipmentService {
                 equipment.getDescription(),
                 equipment.getPricePerDay(),
                 equipment.getLocation(),
-                equipment.getAvailable()
+                equipment.getAvailable(),
+                equipment.getImageUrl()
         );
     }
 }

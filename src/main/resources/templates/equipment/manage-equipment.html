@@ -94,6 +94,8 @@
                     <tr>
 
                         <th>Equipment ID</th>
+                        
+                        <th>Image</th>
 
                         <th>Equipment Name</th>
 
@@ -102,7 +104,7 @@
                         <th>Price Per Day</th>
 
                         <th>Location</th>
-
+                        
                         <th>Status</th>
 
                         <th>Actions</th>
@@ -121,6 +123,18 @@
 
                         <td th:text="${equipment.id}">
                         </td>
+                        
+                        <!-- Equipment Image -->
+						<td>
+						    <img th:if="${equipment.imageUrl != null and !#strings.isEmpty(equipment.imageUrl)}"
+						         th:src="${equipment.imageUrl}"
+						         th:alt="${equipment.name}"
+						         class="equipment-thumbnail">
+						
+						    <span th:unless="${equipment.imageUrl != null and !#strings.isEmpty(equipment.imageUrl)}">
+						        No Image
+						    </span>
+						</td>
 
 
                         <!-- Equipment Name -->
