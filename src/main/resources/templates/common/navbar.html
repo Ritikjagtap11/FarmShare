@@ -1,72 +1,120 @@
-
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <body>
 
-<nav th:fragment="navbar">
+    <!-- Common Navigation Bar -->
 
-    <h2>
-        <a th:href="@{/}">🚜 FarmShare</a>
-    </h2>
+    <nav th:fragment="navbar" class="navbar">
 
-    <div class="nav-links">
 
-        <a th:href="@{/}">Home</a>
+        <!-- Project Name -->
 
-        <a th:href="@{/equipment}">
-            Browse Equipment
-        </a>
+        <div class="logo">
 
-        <!-- GUEST -->
-        <th:block sec:authorize="isAnonymous()">
+            <h2>
+                <a th:href="@{/}">
+                    FarmShare
+                </a>
+            </h2>
 
-            <a th:href="@{/login}">Login</a>
+        </div>
 
-            <a th:href="@{/register}">
+
+        <!-- Navigation Links -->
+
+        <div class="nav-links">
+
+            <a th:href="@{/}">
+                Home
+            </a>
+
+            <a th:href="@{/#about}">
+                About Us
+            </a>
+
+            <a th:href="@{/equipment}">
+                Browse Equipment
+            </a>
+
+            <a th:href="@{/#contact}">
+                Contact Us
+            </a>
+
+
+            <!-- User Navigation -->
+
+            <th:block sec:authorize="hasRole('USER')">
+
+                <a th:href="@{/bookings/my}">
+                    My Bookings
+                </a>
+
+                <a th:href="@{/user/dashboard}">
+                    Dashboard
+                </a>
+
+            </th:block>
+
+
+            <!-- Admin Navigation -->
+
+            <th:block sec:authorize="hasRole('ADMIN')">
+
+                <a th:href="@{/admin/dashboard}">
+                    Admin Dashboard
+                </a>
+
+            </th:block>
+
+        </div>
+
+
+        <!-- Login and Register Buttons -->
+
+        <div class="nav-buttons"
+             sec:authorize="isAnonymous()">
+
+            <a th:href="@{/login}"
+               class="login-btn">
+
+                Login
+
+            </a>
+
+            <a th:href="@{/register}"
+               class="register-btn">
+
                 Register
+
             </a>
 
-        </th:block>
+        </div>
 
-        <!-- LOGGED-IN USER -->
-        <th:block sec:authorize="hasRole('USER')">
 
-            <a th:href="@{/bookings/my}">
-                My Bookings
-            </a>
+        <!-- Logout Button -->
 
-            <a th:href="@{/user/dashboard}">
-                Dashboard
-            </a>
+        <div class="nav-buttons"
+             sec:authorize="isAuthenticated()">
 
-        </th:block>
+            <form th:action="@{/logout}"
+                  method="post"
+                  class="nav-logout-form">
 
-        <!-- ADMIN -->
-        <th:block sec:authorize="hasRole('ADMIN')">
+                <button type="submit"
+                        class="nav-logout">
 
-            <a th:href="@{/admin/dashboard}">
-                Admin Dashboard
-            </a>
+                    Logout
 
-        </th:block>
+                </button>
 
-        <!-- LOGOUT -->
-        <form sec:authorize="isAuthenticated()"
-              th:action="@{/logout}"
-              method="post"
-              class="nav-logout-form">
+            </form>
 
-            <button type="submit" class="nav-logout">
-                Logout
-            </button>
+        </div>
 
-        </form>
-
-    </div>
-
-</nav>
+    </nav>
 
 </body>
+
 </html>

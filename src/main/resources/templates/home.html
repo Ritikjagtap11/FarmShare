@@ -1,205 +1,292 @@
-
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
     <title>FarmShare - Home</title>
 
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-    <link rel="stylesheet" th:href="@{/css/farmshare.css}">
-    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet"
+          th:href="@{/css/farmshare.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
 </head>
 
 <body>
 
-<div th:replace="~{common/navbar :: navbar}"></div>
+    <!-- Common Navbar -->
 
-<main class="farm-home">
+    <div th:replace="~{common/navbar :: navbar}">
+    </div>
 
-    <!-- HERO SECTION -->
-    <section class="home-hero">
 
-        <div class="hero-content">
-            <span class="hero-label">FARMSHARE RENTALS</span>
+    <!-- Main Content -->
 
-            <h1>
-                Rent Farm Equipment,
-                <span>Grow More.</span>
-            </h1>
+    <main class="farm-home">
+
+
+        <!-- Welcome Section -->
+
+        <section class="home-hero">
+
+            <div class="hero-content">
+
+                <h1>
+                    Rent Farm Equipment
+                    <span>Easily and Affordably</span>
+                </h1>
+
+                <p>
+                    Welcome to FarmShare, an online agricultural
+                    equipment rental platform that helps farmers
+                    find and rent farming equipment at affordable
+                    prices.
+                </p>
+
+                <p>
+                    Browse available equipment, compare rental
+                    prices and book equipment according to
+                    your farming requirements.
+                </p>
+
+                <a th:href="@{/equipment}"
+                   class="home-primary-btn">
+
+                    Browse Equipment
+
+                </a>
+
+            </div>
+
+
+            <!-- Farming Image -->
+
+            <div class="hero-image">
+
+                <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                     alt="Agricultural equipment working in farmland">
+
+            </div>
+
+        </section>
+
+
+        <!-- About Us Section -->
+
+        <section class="about-section" id="about">
+
+            <h2>About FarmShare</h2>
 
             <p>
-                Affordable agricultural equipment rentals
-                for every farmer. Find the right tools,
-                save money and grow your farm.
+                FarmShare is an agricultural equipment rental
+                platform designed to make farming equipment
+                accessible and affordable for farmers.
+                Purchasing agricultural machinery can be
+                expensive, especially for small farmers.
+                FarmShare allows farmers to rent equipment
+                whenever they need it, helping them reduce
+                farming expenses and manage their work
+                efficiently.
             </p>
 
-            <div class="hero-actions">
-                <a class="home-primary-btn"
-                   th:href="@{/equipment}">
-                    Browse Equipment →
-                </a>
+        </section>
 
-                <a class="home-outline-btn"
-                   href="#home-categories">
-                    Explore Categories
-                </a>
-            </div>
-        </div>
 
-        <div class="hero-image">
-            <img
-                src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
-                alt="Tractor working in farmland">
-        </div>
+        <!-- How It Works -->
 
-    </section>
+        <section class="how-section">
 
-    <!-- BENEFITS -->
-    <section class="home-benefits">
+            <h2>How It Works</h2>
 
-        <div class="benefit-item">
-            <div class="benefit-icon">₹</div>
-            <div>
-                <h3>Cost Effective</h3>
-                <p>Rent equipment without the high purchase cost.</p>
-            </div>
-        </div>
+            <div class="steps-container">
 
-        <div class="benefit-item">
-            <div class="benefit-icon">▦</div>
-            <div>
-                <h3>Flexible Rentals</h3>
-                <p>Choose the equipment you need, when you need it.</p>
-            </div>
-        </div>
 
-        <div class="benefit-item">
-            <div class="benefit-icon">🌱</div>
-            <div>
-                <h3>Support for Farmers</h3>
-                <p>Access modern tools and improve productivity.</p>
-            </div>
-        </div>
+                <!-- Step 1 -->
 
-    </section>
+                <div class="step-box">
 
-    <!-- CATEGORIES -->
-    <section class="home-section" id="home-categories">
+                    <h3>1. Register</h3>
 
-        <h2 class="home-section-title">Browse by Category</h2>
-
-        <div class="home-category-grid">
-
-            <a class="home-category-card machinery"
-               th:href="@{/equipment/category/Machinery}">
-                <span class="category-symbol">🚜</span>
-                <div>
-                    <h3>Machinery</h3>
-                    <p>Tractors, tillers, harvesters and more.</p>
-                </div>
-                <span class="category-arrow">→</span>
-            </a>
-
-            <a class="home-category-card irrigation"
-               th:href="@{/equipment/category/Irrigation}">
-                <span class="category-symbol">💧</span>
-                <div>
-                    <h3>Irrigation</h3>
-                    <p>Pumps, sprinklers and water equipment.</p>
-                </div>
-                <span class="category-arrow">→</span>
-            </a>
-
-            <a class="home-category-card farming"
-               th:href="@{/equipment/category/Farming}">
-                <span class="category-symbol">🌿</span>
-                <div>
-                    <h3>Farming</h3>
-                    <p>Farm tools and preparation equipment.</p>
-                </div>
-                <span class="category-arrow">→</span>
-            </a>
-
-        </div>
-    </section>
-
-    <!-- AVAILABLE EQUIPMENT -->
-    <section class="home-section">
-
-        <div class="home-section-heading">
-            <h2 class="home-section-title">
-                Available Equipment
-            </h2>
-
-            <a th:href="@{/equipment}"
-               class="home-view-all">
-                View All →
-            </a>
-        </div>
-
-        <!-- EMPTY STATE -->
-        <div class="home-empty"
-             th:if="${equipmentList == null or #lists.isEmpty(equipmentList)}">
-
-            <span class="empty-icon">🚜</span>
-            <h3>No equipment available currently.</h3>
-            <p>Check back later for new equipment listings.</p>
-
-            <a th:href="@{/equipment}"
-               class="home-outline-btn">
-                Browse Marketplace
-            </a>
-        </div>
-
-        <!-- EQUIPMENT CARDS -->
-        <div class="home-equipment-grid"
-             th:if="${equipmentList != null and !#lists.isEmpty(equipmentList)}">
-
-            <article class="home-equipment-card"
-                     th:each="equipment : ${equipmentList}">
-
-                <div class="equipment-card-top">
-                    <span class="equipment-emoji">🚜</span>
-                    <span class="available-label">Available</span>
-                </div>
-
-                <div class="equipment-card-body">
-                    <span class="equipment-category"
-                          th:text="${equipment.category}">
-                        Machinery
-                    </span>
-
-                    <h3 th:text="${equipment.name}">
-                        Tractor
-                    </h3>
-
-                    <p th:text="${equipment.location}">
-                        Location
+                    <p>
+                        Create your FarmShare account
+                        and login to the platform.
                     </p>
 
-                    <div class="equipment-card-bottom">
-                        <strong>
-                            ₹<span th:text="${equipment.pricePerDay}">0</span>
-                            <small>/ day</small>
-                        </strong>
-
-                        <a th:href="@{/equipment/{id}(id=${equipment.id})}">
-                            View Details →
-                        </a>
-                    </div>
                 </div>
-            </article>
 
-        </div>
-    </section>
 
-</main>
+                <!-- Step 2 -->
 
-<div th:replace="~{common/footer :: footer}"></div>
+                <div class="step-box">
+
+                    <h3>2. Browse Equipment</h3>
+
+                    <p>
+                        Explore available farming equipment
+                        and check rental prices.
+                    </p>
+
+                </div>
+
+
+                <!-- Step 3 -->
+
+                <div class="step-box">
+
+                    <h3>3. Book Equipment</h3>
+
+                    <p>
+                        Select your rental dates and
+                        submit a booking request.
+                    </p>
+
+                </div>
+
+
+                <!-- Step 4 -->
+
+                <div class="step-box">
+
+                    <h3>4. Collect Equipment</h3>
+
+                    <p>
+                        After approval, complete the payment
+                        and collect your equipment.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Available Equipment Section -->
+
+        <section class="home-section">
+
+            <div class="home-section-heading">
+
+                <h2 class="home-section-title">
+                    Available Equipment
+                </h2>
+
+                <a th:href="@{/equipment}"
+                   class="home-view-all">
+
+                    View All Equipment
+
+                </a>
+
+            </div>
+
+
+            <!-- Equipment Cards -->
+
+            <div class="home-equipment-grid"
+
+                 th:if="${equipmentList != null
+                          and !#lists.isEmpty(equipmentList)}">
+
+
+                <div class="home-equipment-card"
+
+                     th:each="equipment, status : ${equipmentList}"
+
+                     th:if="${status.index < 6}">
+
+
+                    <!-- Equipment Name -->
+
+                    <h3 th:text="${equipment.name}">
+                    </h3>
+
+
+                    <!-- Category -->
+
+                    <p>
+
+                        <strong>Category:</strong>
+
+                        <span th:text="${equipment.category}">
+                        </span>
+
+                    </p>
+
+
+                    <!-- Location -->
+
+                    <p>
+
+                        <strong>Location:</strong>
+
+                        <span th:text="${equipment.location}">
+                        </span>
+
+                    </p>
+
+
+                    <!-- Rental Price -->
+
+                    <div class="equipment-price">
+
+                        ₹<span th:text="${#numbers.formatDecimal(
+                            equipment.pricePerDay,
+                            1,
+                            'COMMA',
+                            2,
+                            'POINT')}">
+                        </span>
+
+                        / Day
+
+                    </div>
+
+
+                    <!-- View Details Button -->
+
+                    <a th:href="@{/equipment/{id}(id=${equipment.id})}"
+                       class="home-details-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- No Equipment Available -->
+
+            <div class="home-empty"
+
+                 th:if="${equipmentList == null
+                          or #lists.isEmpty(equipmentList)}">
+
+                <p>
+                    No equipment available currently.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Common Footer -->
+
+    <div th:replace="~{common/footer :: footer}">
+    </div>
 
 </body>
+
 </html>

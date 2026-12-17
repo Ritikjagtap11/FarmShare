@@ -1,55 +1,377 @@
-
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>FarmShare - User Dashboard</title>
+    <title>User Dashboard | FarmShare</title>
 
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-    <link rel="stylesheet" th:href="@{/css/farmshare.css}">
+    <link rel="stylesheet"
+          th:href="@{/css/farmshare.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin.css}">
+
 </head>
 
 <body>
 
-    <!-- Shared Navbar -->
-    <div th:replace="~{common/navbar :: navbar}"></div>
+    <!-- Common User Sidebar -->
 
-    <main class="container">
+    <div th:fragment="userSidebar" class="sidebar">
 
-        <h1>Welcome to FarmShare!</h1>
+        <div class="sidebar-header">
 
-        <p>
-            Browse agricultural equipment
-            and manage your bookings.
-        </p>
+            <h2>FarmShare</h2>
 
-        <div class="dashboard-actions">
-
-            <a th:href="@{/}"
-               class="btn">
-                Home
-            </a>
-
-            <a th:href="@{/equipment}"
-               class="btn">
-                Browse Equipment
-            </a>
-
-            <a th:href="@{/bookings/my}"
-               class="btn">
-                My Bookings
-            </a>
+            <p>User Panel</p>
 
         </div>
 
-    </main>
+        <hr>
 
-    <!-- Shared Footer -->
-    <div th:replace="~{common/footer :: footer}"></div>
+        <a th:href="@{/user/dashboard}">
+            Dashboard
+        </a>
+
+        <a th:href="@{/equipment}">
+            Browse Equipment
+        </a>
+
+        <a th:href="@{/bookings/my}">
+            My Bookings
+        </a>
+
+        <hr>
+
+        <a th:href="@{/}">
+            Visit Website
+        </a>
+
+        <form th:action="@{/logout}" method="post">
+
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- Main Content -->
+
+    <div class="content">
+
+        <h1>User Dashboard</h1>
+
+        <p class="page-description">
+
+            Welcome,
+
+            <strong th:text="${email}">
+            </strong>
+
+        </p>
+
+
+        <!-- Dashboard Cards -->
+
+        <div class="dashboard-cards">
+
+
+            <!-- Total Bookings -->
+
+            <div class="card users-card">
+
+                <h3>Total Bookings</h3>
+
+                <h2 th:text="${totalBookings}">
+                    0
+                </h2>
+
+                <a th:href="@{/bookings/my}">
+                    View Bookings
+                </a>
+
+            </div>
+
+
+            <!-- Pending Bookings -->
+
+            <div class="card pending-card">
+
+                <h3>Pending Requests</h3>
+
+                <h2 th:text="${pendingBookings}">
+                    0
+                </h2>
+
+                <a th:href="@{/bookings/my}">
+                    View Details
+                </a>
+
+            </div>
+
+
+            <!-- Active Rentals -->
+
+            <div class="card active-card">
+
+                <h3>Active Rentals</h3>
+
+                <h2 th:text="${activeRentals}">
+                    0
+                </h2>
+
+                <a th:href="@{/bookings/my}">
+                    View Details
+                </a>
+
+            </div>
+
+
+            <!-- Completed Rentals -->
+
+            <div class="card completed-card">
+
+                <h3>Completed Rentals</h3>
+
+                <h2 th:text="${completedRentals}">
+                    0
+                </h2>
+
+                <a th:href="@{/bookings/my}">
+                    View Details
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Booking Summary -->
+
+        <h2>Booking Summary</h2>
+
+        <div class="activity-cards">
+
+
+            <!-- Accepted Bookings -->
+
+            <div class="card accepted-card">
+
+                <h3>Accepted Bookings</h3>
+
+                <h2 th:text="${acceptedBookings}">
+                    0
+                </h2>
+
+            </div>
+
+
+            <!-- Cancelled Bookings -->
+
+            <div class="card booking-card">
+
+                <h3>Cancelled Bookings</h3>
+
+                <h2 th:text="${cancelledBookings}">
+                    0
+                </h2>
+
+            </div>
+
+
+            <!-- Rejected Bookings -->
+
+            <div class="card revenue-card">
+
+                <h3>Rejected Bookings</h3>
+
+                <h2 th:text="${rejectedBookings}">
+                    0
+                </h2>
+
+            </div>
+
+
+            <!-- Browse Equipment -->
+
+            <div class="card equipment-card">
+
+                <h3>Farm Equipment</h3>
+
+                <p>Find equipment for your farm.</p>
+
+                <a th:href="@{/equipment}">
+                    Browse Equipment
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Recent Bookings Table -->
+
+        <div class="table-box">
+
+            <div class="table-header">
+
+                <h2>Recent Bookings</h2>
+
+                <a th:href="@{/bookings/my}"
+                   class="view-btn">
+
+                    View All Bookings
+
+                </a>
+
+            </div>
+
+
+            <table th:if="${!#lists.isEmpty(recentBookings)}">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Booking ID</th>
+
+                        <th>Equipment</th>
+
+                        <th>Start Date</th>
+
+                        <th>End Date</th>
+
+                        <th>Total Amount</th>
+
+                        <th>Booking Status</th>
+
+                        <th>Payment Status</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr th:each="booking : ${recentBookings}">
+
+
+                        <!-- Booking ID -->
+
+                        <td th:text="${booking.id}">
+                        </td>
+
+
+                        <!-- Equipment Name -->
+
+                        <td th:text="${booking.equipment.name}">
+                        </td>
+
+
+                        <!-- Start Date -->
+
+                        <td th:text="${#temporals.format(
+                            booking.startDate,
+                            'dd MMM yyyy')}">
+                        </td>
+
+
+                        <!-- End Date -->
+
+                        <td th:text="${#temporals.format(
+                            booking.endDate,
+                            'dd MMM yyyy')}">
+                        </td>
+
+
+                        <!-- Total Amount -->
+
+                        <td class="money">
+
+                            ₹<span th:text="${#numbers.formatDecimal(
+                                booking.totalAmount,
+                                1,
+                                'COMMA',
+                                2,
+                                'POINT')}">
+                            </span>
+
+                        </td>
+
+
+                        <!-- Booking Status -->
+
+                        <td>
+
+                            <span class="badge"
+                                  th:classappend="|badge-${booking.bookingStatus.name().toLowerCase()}|"
+                                  th:text="${booking.bookingStatus}">
+                            </span>
+
+                        </td>
+
+
+                        <!-- Payment Status -->
+
+                        <td>
+
+                            <span class="badge"
+                                  th:classappend="|badge-${booking.paymentStatus.name().toLowerCase()}|"
+                                  th:text="${booking.paymentStatus}">
+                            </span>
+
+                        </td>
+
+
+                        <!-- View Booking Details -->
+
+                        <td>
+
+                            <a th:href="@{/bookings/{id}(id=${booking.id})}"
+                               class="view-btn">
+
+                                View Details
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+
+            <!-- No Bookings Found -->
+
+            <div class="empty"
+                 th:if="${#lists.isEmpty(recentBookings)}">
+
+                <p>You have not made any bookings yet.</p>
+
+                <a th:href="@{/equipment}">
+                    Browse Equipment
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </body>
+
 </html>

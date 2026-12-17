@@ -1,4 +1,476 @@
 <!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Book Equipment | FarmShare</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/farmshare.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/equipment.css}">
+
+
+    <style>
+
+        /* Equipment Information */
+
+        .equipment-info {
+            background-color: #EEF7D8;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .equipment-info h3 {
+            color: #496B1D;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .equipment-info p {
+            color: #102E18;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+
+        /* Booking Summary */
+
+        .booking-summary {
+            background-color: #FDFAF1;
+            border: 1px solid #DADDCB;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+
+        .booking-summary h3 {
+            color: #496B1D;
+            margin-bottom: 15px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            font-size: 15px;
+        }
+
+        .total-amount {
+            background-color: #FFF3C4;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 17px;
+            color: #102E18;
+        }
+
+        .date-error {
+            color: #B42318;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .booking-note {
+            color: #606B58;
+            font-size: 13px;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        .form-box button:disabled {
+            background-color: #DDDDDD;
+            color: #666666;
+            cursor: not-allowed;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- Common User Sidebar -->
+
+    <div th:replace="~{user/dashboard :: userSidebar}">
+    </div>
+
+
+    <!-- Main Content -->
+
+    <div class="content">
+
+
+        <!-- Booking Form -->
+
+        <div class="form-box">
+
+            <h2>Book Equipment</h2>
+
+
+            <!-- Error Message -->
+
+            <div class="notice error"
+                 th:if="${errorMessage}"
+                 th:text="${errorMessage}"
+                 role="alert">
+            </div>
+
+
+            <!-- Equipment Information -->
+
+            <div class="equipment-info">
+
+                <h3 th:text="${equipment.name}">
+                </h3>
+
+                <p>
+
+                    <strong>Category:</strong>
+
+                    <span th:text="${equipment.category}">
+                    </span>
+
+                </p>
+
+                <p>
+
+                    <strong>Location:</strong>
+
+                    <span th:text="${equipment.location}">
+                    </span>
+
+                </p>
+
+                <p>
+
+                    <strong>Price Per Day:</strong>
+
+                    ₹<span th:text="${#numbers.formatDecimal(
+                        equipment.pricePerDay,
+                        1,
+                        'COMMA',
+                        2,
+                        'POINT')}">
+                    </span>
+
+                </p>
+
+            </div>
+
+
+            <!-- Booking Request Form -->
+
+            <form th:action="@{/bookings/create}"
+                  method="post"
+                  id="bookingForm">
+
+
+                <!-- Equipment ID -->
+
+                <input type="hidden"
+                       name="equipmentId"
+                       th:value="${equipment.id}">
+
+
+                <!-- Price Per Day -->
+
+                <input type="hidden"
+                       id="pricePerDay"
+                       th:value="${equipment.pricePerDay}">
+
+
+                <!-- Rental Start Date -->
+
+                <label for="startDate">
+
+                    Rental Start Date
+
+                </label>
+
+                <input type="date"
+                       id="startDate"
+                       name="startDate"
+                       th:min="${today}"
+                       required>
+
+
+                <!-- Rental End Date -->
+
+                <label for="endDate">
+
+                    Rental End Date
+
+                </label>
+
+                <input type="date"
+                       id="endDate"
+                       name="endDate"
+                       th:min="${today}"
+                       required>
+
+
+                <!-- Date Validation Message -->
+
+                <div id="dateError"
+                     class="date-error"
+                     role="alert">
+                </div>
+
+
+                <!-- Booking Summary -->
+
+                <div class="booking-summary">
+
+                    <h3>Booking Summary</h3>
+
+
+                    <!-- Price Per Day -->
+
+                    <div class="summary-row">
+
+                        <span>Price Per Day</span>
+
+                        <strong>
+
+                            ₹<span th:text="${#numbers.formatDecimal(
+                                equipment.pricePerDay,
+                                1,
+                                'COMMA',
+                                2,
+                                'POINT')}">
+                            </span>
+
+                        </strong>
+
+                    </div>
+
+
+                    <!-- Total Days -->
+
+                    <div class="summary-row">
+
+                        <span>Total Days</span>
+
+                        <strong id="totalDays">
+
+                            0 Days
+
+                        </strong>
+
+                    </div>
+
+
+                    <!-- Total Amount -->
+
+                    <div class="summary-row total-amount">
+
+                        <span>Total Amount</span>
+
+                        <span id="totalAmount">
+
+                            ₹0.00
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Booking Note -->
+
+                <p class="booking-note">
+
+                    Your booking request will be sent to the
+                    administrator for approval. Payment will
+                    be collected at the time of equipment handover.
+
+                </p>
+
+
+                <!-- Form Buttons -->
+
+                <div class="form-buttons">
+
+                    <button type="submit"
+                            id="submitBtn">
+
+                        Submit Booking Request
+
+                    </button>
+
+                    <a th:href="@{/equipment/{id}(id=${equipment.id})}"
+                       class="cancel-btn">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        const startDate =
+            document.getElementById("startDate");
+
+        const endDate =
+            document.getElementById("endDate");
+
+        const pricePerDay =
+            Number(document.getElementById("pricePerDay").value);
+
+        const totalDays =
+            document.getElementById("totalDays");
+
+        const totalAmount =
+            document.getElementById("totalAmount");
+
+        const dateError =
+            document.getElementById("dateError");
+
+        const submitBtn =
+            document.getElementById("submitBtn");
+
+
+        // Calculate Total Days and Total Amount
+
+        function calculateAmount() {
+
+            dateError.textContent = "";
+
+            totalDays.textContent = "0 Days";
+
+            totalAmount.textContent = "₹0.00";
+
+            submitBtn.disabled = true;
+
+
+            // Check both dates
+
+            if (!startDate.value || !endDate.value) {
+
+                return;
+            }
+
+
+            // Check past date
+
+            if (startDate.value < startDate.min) {
+
+                dateError.textContent =
+                    "Start date cannot be in the past.";
+
+                return;
+            }
+
+
+            // Check date sequence
+
+            if (endDate.value < startDate.value) {
+
+                dateError.textContent =
+                    "End date cannot be before start date.";
+
+                return;
+            }
+
+
+            // Calculate difference in milliseconds
+
+            const difference =
+                endDate.valueAsNumber - startDate.valueAsNumber;
+
+
+            // Convert milliseconds into days
+
+            const days =
+                Math.floor(difference / (1000 * 60 * 60 * 24)) + 1;
+
+
+            // Calculate rental amount
+
+            const amount = days * pricePerDay;
+
+
+            // Display total days
+
+            totalDays.textContent =
+                days + (days === 1 ? " Day" : " Days");
+
+
+            // Display total amount
+
+            totalAmount.textContent =
+                amount.toLocaleString("en-IN", {
+
+                    style: "currency",
+
+                    currency: "INR",
+
+                    minimumFractionDigits: 2
+
+                });
+
+
+            // Enable submit button
+
+            submitBtn.disabled = false;
+
+        }
+
+
+        // Start Date Change
+
+        startDate.addEventListener("change", function () {
+
+            endDate.min = startDate.value || startDate.min;
+
+            calculateAmount();
+
+        });
+
+
+        // End Date Change
+
+        endDate.addEventListener("change", calculateAmount);
+
+
+        // Initial Calculation
+
+        calculateAmount();
+
+    </script>
+
+</body>
+
+</html>
+
+<!-- <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -87,3 +559,4 @@
 
 </body>
 </html>
+ -->

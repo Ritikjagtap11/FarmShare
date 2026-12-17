@@ -1,4 +1,489 @@
 <!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Details | FarmShare</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/farmshare.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin.css}">
+
+
+    <style>
+
+        /* Booking Details Container */
+
+        .booking-details-box {
+            max-width: 800px;
+            width: 100%;
+            background-color: white;
+            padding: 30px;
+            margin: 20px auto;
+            border-radius: 8px;
+            border-top: 4px solid #5C8A2B;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+
+        /* Booking Heading */
+
+        .booking-details-box h2 {
+            color: #496B1D;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+
+        /* Equipment Information */
+
+        .equipment-info {
+            background-color: #EEF7D8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .equipment-info h3 {
+            color: #496B1D;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .equipment-info p {
+            margin-bottom: 10px;
+            color: #102E18;
+            font-size: 15px;
+        }
+
+
+        /* Booking Information */
+
+        .booking-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #E4E8D8;
+        }
+
+        .booking-label {
+            font-size: 15px;
+            font-weight: bold;
+            color: #102E18;
+        }
+
+        .booking-value {
+            font-size: 15px;
+            color: #50604B;
+            text-align: right;
+        }
+
+
+        /* Total Amount */
+
+        .total-amount {
+            background-color: #FFF3C4;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .total-amount .booking-label,
+        .total-amount .booking-value {
+            color: #102E18;
+            font-size: 18px;
+        }
+
+
+        /* Action Buttons */
+
+        .booking-buttons {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+
+        /* Booking Status Message */
+
+        .booking-message {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #F5F8EF;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #496B1D;
+            line-height: 1.6;
+        }
+
+
+        /* Responsive Design */
+
+        @media (max-width: 768px) {
+
+            .booking-details-box {
+                padding: 20px;
+            }
+
+            .booking-row {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .booking-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .booking-buttons a {
+                text-align: center;
+            }
+
+            .booking-buttons button {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- Common User Sidebar -->
+
+    <div th:replace="~{user/dashboard :: userSidebar}">
+    </div>
+
+
+    <!-- Main Content -->
+
+    <div class="content">
+
+        <h1>Booking Details</h1>
+
+        <p class="page-description">
+            View your equipment booking and payment details.
+        </p>
+
+
+        <!-- Success Message -->
+
+        <div class="notice success"
+             th:if="${successMessage}"
+             th:text="${successMessage}"
+             role="status">
+        </div>
+
+
+        <!-- Error Message -->
+
+        <div class="notice error"
+             th:if="${errorMessage}"
+             th:text="${errorMessage}"
+             role="alert">
+        </div>
+
+
+        <!-- Booking Details Box -->
+
+        <div class="booking-details-box">
+
+
+            <!-- Booking ID -->
+
+            <h2>
+
+                Booking ID :
+                <span th:text="${booking.id}">
+                </span>
+
+            </h2>
+
+
+            <!-- Equipment Information -->
+
+            <div class="equipment-info">
+
+                <h3 th:text="${booking.equipment.name}">
+                </h3>
+
+
+                <!-- Category -->
+
+                <p>
+
+                    <strong>Category:</strong>
+
+                    <span th:text="${booking.equipment.category}">
+                    </span>
+
+                </p>
+
+
+                <!-- Location -->
+
+                <p>
+
+                    <strong>Location:</strong>
+
+                    <span th:text="${booking.equipment.location}">
+                    </span>
+
+                </p>
+
+
+                <!-- Rental Price Per Day -->
+
+                <p>
+
+                    <strong>Price Per Day:</strong>
+
+                    ₹<span th:text="${#numbers.formatDecimal(
+                        booking.totalAmount.doubleValue() / totalDays,
+                        1,
+                        'COMMA',
+                        2,
+                        'POINT')}">
+                    </span>
+
+                </p>
+
+            </div>
+
+
+            <!-- Rental Information -->
+
+            <h3>Rental Information</h3>
+
+
+            <!-- Start Date -->
+
+            <div class="booking-row">
+
+                <span class="booking-label">
+                    Rental Start Date
+                </span>
+
+                <span class="booking-value"
+                      th:text="${#temporals.format(
+                          booking.startDate,
+                          'dd MMM yyyy')}">
+                </span>
+
+            </div>
+
+
+            <!-- End Date -->
+
+            <div class="booking-row">
+
+                <span class="booking-label">
+                    Rental End Date
+                </span>
+
+                <span class="booking-value"
+                      th:text="${#temporals.format(
+                          booking.endDate,
+                          'dd MMM yyyy')}">
+                </span>
+
+            </div>
+
+
+            <!-- Total Days -->
+
+            <div class="booking-row">
+
+                <span class="booking-label">
+                    Total Rental Days
+                </span>
+
+                <span class="booking-value">
+
+                    <span th:text="${totalDays}">
+                    </span>
+
+                    <span th:text="${totalDays == 1 ? 'Day' : 'Days'}">
+                    </span>
+
+                </span>
+
+            </div>
+
+
+            <!-- Booking Status -->
+
+            <div class="booking-row">
+
+                <span class="booking-label">
+                    Booking Status
+                </span>
+
+                <span class="badge"
+                      th:classappend="|badge-${booking.bookingStatus.name().toLowerCase()}|"
+                      th:text="${booking.bookingStatus}">
+                </span>
+
+            </div>
+
+
+            <!-- Payment Status -->
+
+            <div class="booking-row">
+
+                <span class="booking-label">
+                    Payment Status
+                </span>
+
+                <span class="badge"
+                      th:classappend="|badge-${booking.paymentStatus.name().toLowerCase()}|"
+                      th:text="${booking.paymentStatus}">
+                </span>
+
+            </div>
+
+
+            <!-- Total Amount -->
+
+            <div class="booking-row total-amount">
+
+                <span class="booking-label">
+                    Total Amount
+                </span>
+
+                <span class="booking-value">
+
+                    ₹<span th:text="${#numbers.formatDecimal(
+                        booking.totalAmount,
+                        1,
+                        'COMMA',
+                        2,
+                        'POINT')}">
+                    </span>
+
+                </span>
+
+            </div>
+
+
+            <!-- Booking Status Messages -->
+
+            <div class="booking-message"
+                 th:switch="${booking.bookingStatus.name()}">
+
+
+                <p th:case="'PENDING'">
+
+                    Your booking request is waiting
+                    for admin approval.
+
+                </p>
+
+
+                <p th:case="'ACCEPTED'">
+
+                    Your booking request has been approved.
+                    Please complete the payment and collect
+                    the equipment.
+
+                </p>
+
+
+                <p th:case="'ACTIVE'">
+
+                    Your rental is currently active.
+                    Please return the equipment on time.
+
+                </p>
+
+
+                <p th:case="'COMPLETED'">
+
+                    Your rental has been completed successfully.
+                    Thank you for using FarmShare.
+
+                </p>
+
+
+                <p th:case="'REJECTED'">
+
+                    Your booking request has been rejected
+                    by the administrator.
+
+                </p>
+
+
+                <p th:case="'CANCELLED'">
+
+                    Your booking has been cancelled.
+
+                </p>
+
+            </div>
+
+
+            <!-- Action Buttons -->
+
+            <div class="booking-buttons">
+
+
+                <!-- Back to My Bookings -->
+
+                <a th:href="@{/bookings/my}"
+                   class="view-btn">
+
+                    Back to My Bookings
+
+                </a>
+
+
+                <!-- Cancel Booking -->
+
+                <form th:if="${booking.bookingStatus.name() == 'PENDING'
+                              or booking.bookingStatus.name() == 'ACCEPTED'}"
+
+                      th:action="@{/bookings/cancel/{id}(id=${booking.id})}"
+
+                      method="post"
+
+                      onsubmit="return confirm('Are you sure you want to cancel this booking?')">
+
+                    <button type="submit"
+                            class="delete-btn">
+
+                        Cancel Booking
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
+<!-- <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -74,3 +559,4 @@
 
 </body>
 </html>
+ -->

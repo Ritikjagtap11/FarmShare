@@ -1,5 +1,436 @@
-
 <!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Equipment Details | FarmShare</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/farmshare.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+    <link rel="stylesheet"
+          sec:authorize="hasRole('USER')"
+          th:href="@{/css/admin.css}">
+
+
+    <style>
+
+        /* Equipment Details Container */
+
+        .details-box {
+            max-width: 750px;
+            width: 100%;
+            background-color: white;
+            padding: 30px;
+            margin: 25px auto;
+            border-radius: 8px;
+            border-top: 4px solid #5C8A2B;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+
+        /* Equipment Name */
+
+        .details-box h2 {
+            color: #496B1D;
+            font-size: 25px;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+
+        /* Equipment Information */
+
+        .detail-row {
+            display: flex;
+            padding: 16px 0;
+            border-bottom: 1px solid #E4E8D8;
+            gap: 20px;
+        }
+
+        .detail-label {
+            width: 160px;
+            flex-shrink: 0;
+            font-weight: bold;
+            color: #102E18;
+            font-size: 15px;
+        }
+
+        .detail-value {
+            flex: 1;
+            color: #50604B;
+            font-size: 15px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+
+        /* Equipment Price */
+
+        .detail-price {
+            color: #496B1D;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+
+        /* Availability Status */
+
+        .status-available {
+            display: inline-block;
+            background-color: #D5F1A6;
+            color: #28500E;
+            padding: 5px 14px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .status-unavailable {
+            display: inline-block;
+            background-color: #FFD8A8;
+            color: #7A3700;
+            padding: 5px 14px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+
+        /* Action Buttons */
+
+        .details-buttons {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+
+        /* Book Now Button */
+
+        .book-btn {
+            display: inline-block;
+            background-color: #FF9B4D;
+            color: #102E18;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .book-btn:hover {
+            background-color: #F58A32;
+            color: #102E18;
+            text-decoration: none;
+        }
+
+
+        /* Back Button */
+
+        .back-btn {
+            display: inline-block;
+            background-color: white;
+            color: #496B1D;
+            border: 1px solid #496B1D;
+            padding: 11px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background-color: #EEF7D8;
+            color: #496B1D;
+            text-decoration: none;
+        }
+
+
+        /* Unavailable Message */
+
+        .unavailable-message {
+            color: #B42318;
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+
+        /* Responsive Design */
+
+        @media (max-width: 768px) {
+
+            .details-box {
+                padding: 20px;
+            }
+
+            .details-box h2 {
+                font-size: 22px;
+            }
+
+            .detail-row {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .detail-label {
+                width: 100%;
+            }
+
+            .details-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .book-btn,
+            .back-btn {
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- Common User Sidebar -->
+
+    <th:block sec:authorize="hasRole('USER')">
+
+        <div th:replace="~{user/dashboard :: userSidebar}">
+        </div>
+
+    </th:block>
+
+
+    <!-- Website Navbar -->
+
+    <th:block sec:authorize="!hasRole('USER')">
+
+        <div th:replace="~{common/navbar :: navbar}">
+        </div>
+
+    </th:block>
+
+
+    <!-- Main Content -->
+
+    <main th:class="${#authorization.expression('hasRole(''USER'')')}
+                    ? 'content' : 'container'">
+
+
+        <h1>Equipment Details</h1>
+
+        <p class="page-description">
+            View equipment information and rental charges.
+        </p>
+
+
+        <!-- Equipment Details Box -->
+
+        <div class="details-box">
+
+
+            <!-- Equipment Name -->
+
+            <h2 th:text="${equipment.name}">
+            </h2>
+
+
+            <!-- Category -->
+
+            <div class="detail-row">
+
+                <div class="detail-label">
+                    Category
+                </div>
+
+                <div class="detail-value"
+                     th:text="${equipment.category}">
+                </div>
+
+            </div>
+
+
+            <!-- Description -->
+
+            <div class="detail-row">
+
+                <div class="detail-label">
+                    Description
+                </div>
+
+                <div class="detail-value"
+                     th:text="${#strings.isEmpty(equipment.description)
+                              ? 'No description available'
+                              : equipment.description}">
+                </div>
+
+            </div>
+
+
+            <!-- Location -->
+
+            <div class="detail-row">
+
+                <div class="detail-label">
+                    Location
+                </div>
+
+                <div class="detail-value"
+                     th:text="${equipment.location}">
+                </div>
+
+            </div>
+
+
+            <!-- Price Per Day -->
+
+            <div class="detail-row">
+
+                <div class="detail-label">
+                    Price Per Day
+                </div>
+
+                <div class="detail-value detail-price">
+
+                    ₹<span th:text="${#numbers.formatDecimal(
+                        equipment.pricePerDay,
+                        1,
+                        'COMMA',
+                        2,
+                        'POINT')}">
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Availability -->
+
+            <div class="detail-row">
+
+                <div class="detail-label">
+                    Availability
+                </div>
+
+                <div class="detail-value">
+
+                    <span th:if="${equipment.available}"
+                          class="status-available">
+
+                        Available
+
+                    </span>
+
+                    <span th:unless="${equipment.available}"
+                          class="status-unavailable">
+
+                        Unavailable
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Equipment Unavailable Message -->
+
+            <p th:unless="${equipment.available}"
+               class="unavailable-message">
+
+                This equipment is currently unavailable.
+
+            </p>
+
+
+            <!-- Action Buttons -->
+
+            <div class="details-buttons">
+
+
+                <!-- Logged-in User -->
+
+                <th:block sec:authorize="hasRole('USER')">
+
+                    <a th:if="${equipment.available}"
+
+                       th:href="@{/bookings/new/{equipmentId}(equipmentId=${equipment.id})}"
+
+                       class="book-btn">
+
+                        Book Now
+
+                    </a>
+
+                </th:block>
+
+
+                <!-- Guest User -->
+
+                <th:block sec:authorize="isAnonymous()">
+
+                    <a th:if="${equipment.available}"
+
+                       th:href="@{/login}"
+
+                       class="book-btn">
+
+                        Login to Book
+
+                    </a>
+
+                </th:block>
+
+
+                <!-- Back Button -->
+
+                <a th:href="@{/equipment}"
+                   class="back-btn">
+
+                    Back to Equipment List
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Website Footer -->
+
+    <th:block sec:authorize="!hasRole('USER')">
+
+        <div th:replace="~{common/footer :: footer}">
+        </div>
+
+    </th:block>
+
+</body>
+
+</html>
+
+<!-- <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -61,3 +492,4 @@
 
 </body>
 </html>
+ -->

@@ -1,20 +1,85 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <body>
 
-<footer th:fragment="footer">
+    <!-- Common Footer -->
 
-    <hr>
+    <footer th:fragment="footer" class="footer">
 
-    <p>
-        FarmShare - Agricultural Equipment Rental Platform
-    </p>
+        <div class="footer-container">
 
-    <p>
-        © 2026 FarmShare. All rights reserved.
-    </p>
 
-</footer>
+            <!-- About FarmShare -->
+
+            <div class="footer-section">
+
+                <h3>FarmShare</h3>
+
+                <p>
+                    FarmShare is an agricultural equipment
+                    rental platform that helps farmers rent
+                    farming equipment at affordable prices.
+                </p>
+
+            </div>
+
+
+            <!-- Quick Links -->
+
+            <div class="footer-section">
+
+                <h3>Quick Links</h3>
+
+                <a th:href="@{/}">
+                    Home
+                </a>
+
+                <a th:href="@{/#about}">
+                    About Us
+                </a>
+
+                <a th:href="@{/equipment}">
+                    Browse Equipment
+                </a>
+
+                <a th:href="@{/#contact}">
+                    Contact Us
+                </a>
+
+            </div>
+
+
+            <!-- Contact Information -->
+
+            <div class="footer-section" id="contact">
+
+                <h3>Contact Us</h3>
+
+                <p>Email: admin@farmshare.com</p>
+
+                <p>Phone: +91 9892733665</p>
+
+                <p>Maharashtra, India</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Copyright -->
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 FarmShare.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
 
 </body>
+
 </html>
