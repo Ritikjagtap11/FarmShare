@@ -1,24 +1,70 @@
+
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
 <body>
 
 <nav th:fragment="navbar">
 
-    <h2>FarmShare</h2>
+    <h2>
+        <a th:href="@{/}">🚜 FarmShare</a>
+    </h2>
 
-    <a th:href="@{/}">Home</a>
+    <div class="nav-links">
 
-    <a th:href="@{/equipment}">
-        Browse Equipment
-    </a>
+        <a th:href="@{/}">Home</a>
 
-    <a th:href="@{/bookings/my}">
-        My Bookings
-    </a>
+        <a th:href="@{/equipment}">
+            Browse Equipment
+        </a>
 
-    <a th:href="@{/login}">
-        Login
-    </a>
+        <!-- GUEST -->
+        <th:block sec:authorize="isAnonymous()">
+
+            <a th:href="@{/login}">Login</a>
+
+            <a th:href="@{/register}">
+                Register
+            </a>
+
+        </th:block>
+
+        <!-- LOGGED-IN USER -->
+        <th:block sec:authorize="hasRole('USER')">
+
+            <a th:href="@{/bookings/my}">
+                My Bookings
+            </a>
+
+            <a th:href="@{/user/dashboard}">
+                Dashboard
+            </a>
+
+        </th:block>
+
+        <!-- ADMIN -->
+        <th:block sec:authorize="hasRole('ADMIN')">
+
+            <a th:href="@{/admin/dashboard}">
+                Admin Dashboard
+            </a>
+
+        </th:block>
+
+        <!-- LOGOUT -->
+        <form sec:authorize="isAuthenticated()"
+              th:action="@{/logout}"
+              method="post"
+              class="nav-logout-form">
+
+            <button type="submit" class="nav-logout">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
 
 </nav>
 

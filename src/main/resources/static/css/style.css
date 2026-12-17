@@ -167,3 +167,60 @@ footer hr {
         width: 94%;
     }
 }
+
+.dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+
+/* FARMSHARE NAVBAR */
+
+nav .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav .nav-links a {
+    margin-right: 0;
+}
+
+nav h2 a {
+    color: white;
+}
+
+nav h2 a:hover {
+    color: #a9d64a;
+}
+
+.nav-logout-form {
+    margin: 0;
+    display: inline-flex;
+}
+
+.nav-logout {
+    background: #ff9b4d;
+    color: #17321c;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.nav-logout:hover {
+    background: #ffe066;
+}
+
+@media (max-width: 600px) {
+    nav .nav-links {
+        justify-content: flex-start;
+        gap: 12px;
+    }
+}

@@ -1,13 +1,55 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-<meta charset="UTF-8">
-<title>FarmShare Dashboard</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FarmShare - User Dashboard</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" th:href="@{/css/farmshare.css}">
 </head>
-<body class="market">
-<h1>Welcome to FarmShare!</h1>
-<p>Browse equipment and manage your bookings.</p>
+
+<body>
+
+    <!-- Shared Navbar -->
+    <div th:replace="~{common/navbar :: navbar}"></div>
+
+    <main class="container">
+
+        <h1>Welcome to FarmShare!</h1>
+
+        <p>
+            Browse agricultural equipment
+            and manage your bookings.
+        </p>
+
+        <div class="dashboard-actions">
+
+            <a th:href="@{/}"
+               class="btn">
+                Home
+            </a>
+
+            <a th:href="@{/equipment}"
+               class="btn">
+                Browse Equipment
+            </a>
+
+            <a th:href="@{/bookings/my}"
+               class="btn">
+                My Bookings
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <div th:replace="~{common/footer :: footer}"></div>
+
 </body>
 </html>

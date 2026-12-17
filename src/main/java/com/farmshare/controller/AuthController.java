@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import com.farmshare.dto.LoginRequest;
 import com.farmshare.dto.RegisterRequest;
 import com.farmshare.security.JwtService;
+import com.farmshare.service.MarketplaceService;
 import com.farmshare.service.UserService;
 
 import jakarta.servlet.http.Cookie;
@@ -23,15 +24,22 @@ import lombok.RequiredArgsConstructor;
 @Controller
 @RequiredArgsConstructor
 public class AuthController {
+
 	
 	private final UserService userService;
 	private final AuthenticationManager authenticationManager;
 	private final JwtService jwtService;
 	
-	@GetMapping("/")
-	public String showHomePage() {
-	    return "home";
-	}
+
+//    AuthController(MarketplaceService marketplaceService) {
+//        this.marketplaceService = marketplaceService;
+//    }
+	
+//	@GetMapping("/")
+//	public String showHomePage(Model model) {
+//	   model.addAttribute("equipmentList", marketplaceService.getAvailableEquipment());   
+//		return "home";
+//	}
 	
 	/*
 	 * - Method name: showRegisterPage

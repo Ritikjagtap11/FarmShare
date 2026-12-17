@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 
@@ -5,75 +6,199 @@
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" th:href="@{/css/style.css}">      
 
     <title>FarmShare - Home</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" th:href="@{/css/farmshare.css}">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
 </head>
 
 <body>
 
 <div th:replace="~{common/navbar :: navbar}"></div>
-<main class="market">
 
-    <h1>Welcome to FarmShare</h1>
+<main class="farm-home">
 
-    <p>
-        Rent agricultural equipment easily
-        and affordably.
-    </p>
+    <!-- HERO SECTION -->
+    <section class="home-hero">
 
-    <a class="btn" th:href="@{/equipment}">
-        Browse Equipment
-    </a>
+        <div class="hero-content">
+            <span class="hero-label">FARMSHARE RENTALS</span>
 
-    <hr>
+            <h1>
+                Rent Farm Equipment,
+                <span>Grow More.</span>
+            </h1>
 
-    <h2>Browse by Category</h2>
+            <p>
+                Affordable agricultural equipment rentals
+                for every farmer. Find the right tools,
+                save money and grow your farm.
+            </p>
 
-    <a th:href="@{/equipment/category/Machinery}">
-        Machinery
-    </a>
+            <div class="hero-actions">
+                <a class="home-primary-btn"
+                   th:href="@{/equipment}">
+                    Browse Equipment →
+                </a>
 
-    <a th:href="@{/equipment/category/Irrigation}">
-        Irrigation
-    </a>
+                <a class="home-outline-btn"
+                   href="#home-categories">
+                    Explore Categories
+                </a>
+            </div>
+        </div>
 
-    <a th:href="@{/equipment/category/Farming}">
-        Farming
-    </a>
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                alt="Tractor working in farmland">
+        </div>
 
-    <hr>
+    </section>
 
-    <h2>Available Equipment</h2>
+    <!-- BENEFITS -->
+    <section class="home-benefits">
 
-    <p th:if="${#lists.isEmpty(equipmentList)}">
-        No equipment available currently.
-    </p>
+        <div class="benefit-item">
+            <div class="benefit-icon">₹</div>
+            <div>
+                <h3>Cost Effective</h3>
+                <p>Rent equipment without the high purchase cost.</p>
+            </div>
+        </div>
 
-    <div class="equipment-grid">
-    <div class="equipment-card" th:each="equipment : ${equipmentList}">
+        <div class="benefit-item">
+            <div class="benefit-icon">▦</div>
+            <div>
+                <h3>Flexible Rentals</h3>
+                <p>Choose the equipment you need, when you need it.</p>
+            </div>
+        </div>
 
-        <h3 th:text="${equipment.name}"></h3>
+        <div class="benefit-item">
+            <div class="benefit-icon">🌱</div>
+            <div>
+                <h3>Support for Farmers</h3>
+                <p>Access modern tools and improve productivity.</p>
+            </div>
+        </div>
 
-        <p>
-            Price per day: Rs.
-            <span th:text="${equipment.pricePerDay}">
-            </span>
-        </p>
+    </section>
 
-        <p th:text="${equipment.location}"></p>
+    <!-- CATEGORIES -->
+    <section class="home-section" id="home-categories">
 
-        <a th:href="@{/equipment/{id}(id=${equipment.id})}">
-            View Details
-        </a>
+        <h2 class="home-section-title">Browse by Category</h2>
 
-        <hr>
+        <div class="home-category-grid">
 
-    </div>
+            <a class="home-category-card machinery"
+               th:href="@{/equipment/category/Machinery}">
+                <span class="category-symbol">🚜</span>
+                <div>
+                    <h3>Machinery</h3>
+                    <p>Tractors, tillers, harvesters and more.</p>
+                </div>
+                <span class="category-arrow">→</span>
+            </a>
 
-</div>
+            <a class="home-category-card irrigation"
+               th:href="@{/equipment/category/Irrigation}">
+                <span class="category-symbol">💧</span>
+                <div>
+                    <h3>Irrigation</h3>
+                    <p>Pumps, sprinklers and water equipment.</p>
+                </div>
+                <span class="category-arrow">→</span>
+            </a>
+
+            <a class="home-category-card farming"
+               th:href="@{/equipment/category/Farming}">
+                <span class="category-symbol">🌿</span>
+                <div>
+                    <h3>Farming</h3>
+                    <p>Farm tools and preparation equipment.</p>
+                </div>
+                <span class="category-arrow">→</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- AVAILABLE EQUIPMENT -->
+    <section class="home-section">
+
+        <div class="home-section-heading">
+            <h2 class="home-section-title">
+                Available Equipment
+            </h2>
+
+            <a th:href="@{/equipment}"
+               class="home-view-all">
+                View All →
+            </a>
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div class="home-empty"
+             th:if="${equipmentList == null or #lists.isEmpty(equipmentList)}">
+
+            <span class="empty-icon">🚜</span>
+            <h3>No equipment available currently.</h3>
+            <p>Check back later for new equipment listings.</p>
+
+            <a th:href="@{/equipment}"
+               class="home-outline-btn">
+                Browse Marketplace
+            </a>
+        </div>
+
+        <!-- EQUIPMENT CARDS -->
+        <div class="home-equipment-grid"
+             th:if="${equipmentList != null and !#lists.isEmpty(equipmentList)}">
+
+            <article class="home-equipment-card"
+                     th:each="equipment : ${equipmentList}">
+
+                <div class="equipment-card-top">
+                    <span class="equipment-emoji">🚜</span>
+                    <span class="available-label">Available</span>
+                </div>
+
+                <div class="equipment-card-body">
+                    <span class="equipment-category"
+                          th:text="${equipment.category}">
+                        Machinery
+                    </span>
+
+                    <h3 th:text="${equipment.name}">
+                        Tractor
+                    </h3>
+
+                    <p th:text="${equipment.location}">
+                        Location
+                    </p>
+
+                    <div class="equipment-card-bottom">
+                        <strong>
+                            ₹<span th:text="${equipment.pricePerDay}">0</span>
+                            <small>/ day</small>
+                        </strong>
+
+                        <a th:href="@{/equipment/{id}(id=${equipment.id})}">
+                            View Details →
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
 </main>
+
 <div th:replace="~{common/footer :: footer}"></div>
 
 </body>

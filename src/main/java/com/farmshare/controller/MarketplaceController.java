@@ -62,13 +62,18 @@ public class MarketplaceController {
 		return "marketplace/equipment-details";
 	}
 	
-	@GetMapping("/marketplace")
+	@GetMapping("/")  //routhing change by piyush 
 	public String showHome(Model model) {
 		
 		model.addAttribute("equipmentList",
 				marketplaceService.getAvailableEquipment());
 		
-		return "marketplace/home";
+		return "home";
+	}
+	
+	@GetMapping("/marketplace")
+	public String redirectMarketplace() {
+		return "redirect:/";
 	}
 }
 
