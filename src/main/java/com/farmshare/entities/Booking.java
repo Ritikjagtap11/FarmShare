@@ -9,6 +9,8 @@ import com.farmshare.enums.PaymentStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
+import com.farmshare.enums.PaymentMethod;
+
 @Entity
 @Table(name = "bookings")
 @Getter
@@ -42,6 +44,18 @@ public class Booking {
     @Column(name = "payment_status", nullable = false, length = 20)
     @Builder.Default
     private PaymentStatus paymentStatus = PaymentStatus.PENDING;
+    
+    @Enumerated(EnumType.STRING)
+    @Column(name = "payment_method", length = 20)
+    private PaymentMethod paymentMethod;
+
+    @Column(name = "razorpay_order_id", 
+            unique = true, length = 100)
+    private String razorpayOrderId;
+
+    @Column(name = "razorpay_payment_id", 
+            unique = true, length = 100)
+    private String razorpayPaymentId;
 
     // Many Bookings belong to One User
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

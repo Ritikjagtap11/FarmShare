@@ -121,6 +121,12 @@
     <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
     <version>3.3.0</version>
 </dependency>
+<!-- Razorpay Payment Gateway -->
+<dependency>
+    <groupId>com.razorpay</groupId>
+    <artifactId>razorpay-java</artifactId>
+    <version>1.4.10</version>
+</dependency>
 
 	</dependencies>
 

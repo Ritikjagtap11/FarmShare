@@ -1,101 +1,143 @@
-<!DOCTYPE html>
-<html lang="en"
-      xmlns:th="http://www.thymeleaf.org">
 
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
 
     <meta charset="UTF-8">
-
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+          content="width=device-width, initial-scale=1">
 
-    <title>Book Equipment | FarmShare</title>
+    <title>Book Equipment - FarmShare</title>
 
-    <link rel="stylesheet"
-          th:href="@{/css/farmshare.css}">
-
-    <link rel="stylesheet"
-          th:href="@{/css/admin.css}">
-
-    <link rel="stylesheet"
-          th:href="@{/css/equipment.css}">
-
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/farmshare.css}">
 
     <style>
 
-        /* Equipment Information */
-
-        .equipment-info {
-            background-color: #EEF7D8;
-            padding: 18px;
+        .booking-container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 24px;
+            border: 1px solid #ddd;
             border-radius: 8px;
+            background: #fff;
+        }
+
+        .equip-summary {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
             margin-bottom: 20px;
         }
 
-        .equipment-info h3 {
-            color: #496B1D;
-            font-size: 20px;
-            margin-bottom: 15px;
+        .form-group {
+            margin-bottom: 16px;
         }
 
-        .equipment-info p {
-            color: #102E18;
-            font-size: 15px;
-            margin-bottom: 10px;
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
         }
 
+        .form-group input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
 
-        /* Booking Summary */
+        .cost-box {
+            background: #eef7ee;
+            border: 1px solid #b7dfb7;
+            padding: 14px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
 
-        .booking-summary {
-            background-color: #FDFAF1;
-            border: 1px solid #DADDCB;
-            padding: 18px;
+        .alert-error {
+            background: #fdecea;
+            color: #b71c1c;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .btn-primary {
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-primary:hover {
+            background: #1b5e20;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            margin-left: 10px;
+            color: #555;
+            text-decoration: none;
+        }
+
+        /* Payment Method Styling */
+
+        .payment-heading {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .payment-option {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 12px;
             border-radius: 8px;
-            margin-top: 25px;
+            background: #f8f9fa;
+            transition: 0.2s;
         }
 
-        .booking-summary h3 {
-            color: #496B1D;
-            margin-bottom: 15px;
+        .payment-option:hover {
+            border-color: #2e7d32;
+            background: #f1f8e9;
         }
 
-        .summary-row {
+        .payment-option:has(input:checked) {
+            border: 1px solid #2e7d32;
+            background: #eef7ee;
+        }
+
+        .payment-option label {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 10px;
-            padding: 10px 0;
-            font-size: 15px;
+            cursor: pointer;
         }
 
-        .total-amount {
-            background-color: #FFF3C4;
+        .payment-option input[type="radio"] {
+            width: auto;
+            margin-right: 10px;
+            accent-color: #2e7d32;
+        }
+
+        .payment-option p {
+            font-size: 13px;
+            color: #666;
+            margin: 6px 0 0 25px;
+        }
+
+        .payment-note {
+            background: #fff8e1;
+            border: 1px solid #ffe082;
             padding: 12px;
             border-radius: 6px;
-            margin-top: 10px;
-            font-weight: bold;
-            font-size: 17px;
-            color: #102E18;
-        }
-
-        .date-error {
-            color: #B42318;
             font-size: 13px;
-            margin-top: 10px;
-        }
-
-        .booking-note {
-            color: #606B58;
-            font-size: 13px;
-            margin-top: 15px;
-            line-height: 1.6;
-        }
-
-        .form-box button:disabled {
-            background-color: #DDDDDD;
-            color: #666666;
-            cursor: not-allowed;
+            color: #795548;
+            margin-bottom: 20px;
         }
 
     </style>
@@ -104,371 +146,326 @@
 
 <body>
 
+<!-- Navbar -->
 
-    <!-- Common User Sidebar -->
+<div th:replace="~{common/navbar :: navbar}"></div>
 
-    <div th:replace="~{user/dashboard :: userSidebar}">
+
+<div class="booking-container">
+
+    <h2>Request Equipment Rental</h2>
+
+    <!-- Error Message -->
+
+    <div th:if="${errorMessage}"
+         class="alert-error"
+         th:text="${errorMessage}">
     </div>
 
 
-    <!-- Main Content -->
+    <!-- Equipment Details -->
 
-    <div class="content">
+    <div class="equip-summary">
 
+        <h3 th:text="${equipment.name}">
+            Tractor
+        </h3>
 
-        <!-- Booking Form -->
+        <p>
+            <strong>Category:</strong>
 
-        <div class="form-box">
+            <span th:text="${equipment.category}">
+                Category
+            </span>
+        </p>
 
-            <h2>Book Equipment</h2>
+        <p>
+            <strong>Location:</strong>
 
+            <span th:text="${equipment.location}">
+                Location
+            </span>
+        </p>
 
-            <!-- Error Message -->
+        <p>
+            <strong>Daily Rate:</strong>
 
-            <div class="notice error"
-                 th:if="${errorMessage}"
-                 th:text="${errorMessage}"
-                 role="alert">
-            </div>
+            Rs.
+            <span id="dailyRate"
+                  th:text="${equipment.pricePerDay}">
+                1500.00
+            </span>
 
+            / day
+        </p>
 
-            <!-- Equipment Information -->
+    </div>
 
-            <div class="equipment-info">
 
-                <h3 th:text="${equipment.name}">
-                </h3>
+    <!-- Booking Form -->
 
-                <p>
+    <form th:action="@{/bookings/create}" method="post">
 
-                    <strong>Category:</strong>
+        <input type="hidden"
+               name="equipmentId"
+               th:value="${equipment.id}">
 
-                    <span th:text="${equipment.category}">
-                    </span>
 
-                </p>
+        <!-- Start Date -->
 
-                <p>
+        <div class="form-group">
 
-                    <strong>Location:</strong>
+            <label for="startDate">
+                Start Date (Inclusive)
+            </label>
 
-                    <span th:text="${equipment.location}">
-                    </span>
-
-                </p>
-
-                <p>
-
-                    <strong>Price Per Day:</strong>
-
-                    ₹<span th:text="${#numbers.formatDecimal(
-                        equipment.pricePerDay,
-                        1,
-                        'COMMA',
-                        2,
-                        'POINT')}">
-                    </span>
-
-                </p>
-
-            </div>
-
-
-            <!-- Booking Request Form -->
-
-            <form th:action="@{/bookings/create}"
-                  method="post"
-                  id="bookingForm">
-
-
-                <!-- Equipment ID -->
-
-                <input type="hidden"
-                       name="equipmentId"
-                       th:value="${equipment.id}">
-
-
-                <!-- Price Per Day -->
-
-                <input type="hidden"
-                       id="pricePerDay"
-                       th:value="${equipment.pricePerDay}">
-
-
-                <!-- Rental Start Date -->
-
-                <label for="startDate">
-
-                    Rental Start Date
-
-                </label>
-
-                <input type="date"
-                       id="startDate"
-                       name="startDate"
-                       th:min="${today}"
-                       required>
-
-
-                <!-- Rental End Date -->
-
-                <label for="endDate">
-
-                    Rental End Date
-
-                </label>
-
-                <input type="date"
-                       id="endDate"
-                       name="endDate"
-                       th:min="${today}"
-                       required>
-
-
-                <!-- Date Validation Message -->
-
-                <div id="dateError"
-                     class="date-error"
-                     role="alert">
-                </div>
-
-
-                <!-- Booking Summary -->
-
-                <div class="booking-summary">
-
-                    <h3>Booking Summary</h3>
-
-
-                    <!-- Price Per Day -->
-
-                    <div class="summary-row">
-
-                        <span>Price Per Day</span>
-
-                        <strong>
-
-                            ₹<span th:text="${#numbers.formatDecimal(
-                                equipment.pricePerDay,
-                                1,
-                                'COMMA',
-                                2,
-                                'POINT')}">
-                            </span>
-
-                        </strong>
-
-                    </div>
-
-
-                    <!-- Total Days -->
-
-                    <div class="summary-row">
-
-                        <span>Total Days</span>
-
-                        <strong id="totalDays">
-
-                            0 Days
-
-                        </strong>
-
-                    </div>
-
-
-                    <!-- Total Amount -->
-
-                    <div class="summary-row total-amount">
-
-                        <span>Total Amount</span>
-
-                        <span id="totalAmount">
-
-                            ₹0.00
-
-                        </span>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Booking Note -->
-
-                <p class="booking-note">
-
-                    Your booking request will be sent to the
-                    administrator for approval. Payment will
-                    be collected at the time of equipment handover.
-
-                </p>
-
-
-                <!-- Form Buttons -->
-
-                <div class="form-buttons">
-
-                    <button type="submit"
-                            id="submitBtn">
-
-                        Submit Booking Request
-
-                    </button>
-
-                    <a th:href="@{/equipment/{id}(id=${equipment.id})}"
-                       class="cancel-btn">
-
-                        Cancel
-
-                    </a>
-
-                </div>
-
-            </form>
+            <input type="date"
+                   id="startDate"
+                   name="startDate"
+                   th:min="${today}"
+                   required
+                   onchange="calculateEstimate()">
 
         </div>
 
-    </div>
+
+        <!-- End Date -->
+
+        <div class="form-group">
+
+            <label for="endDate">
+                End Date (Inclusive)
+            </label>
+
+            <input type="date"
+                   id="endDate"
+                   name="endDate"
+                   th:min="${today}"
+                   required
+                   onchange="calculateEstimate()">
+
+        </div>
 
 
-    <!-- JavaScript -->
+        <!-- Total Amount Calculation -->
 
-    <script>
+        <div class="cost-box">
 
-        const startDate =
-            document.getElementById("startDate");
+            <p>
+                <strong>Inclusive Rental Days:</strong>
 
-        const endDate =
-            document.getElementById("endDate");
+                <span id="totalDays">0</span>
+            </p>
 
-        const pricePerDay =
-            Number(document.getElementById("pricePerDay").value);
+            <p>
+                <strong>Total Rental Amount:</strong>
 
-        const totalDays =
-            document.getElementById("totalDays");
+                Rs. <span id="totalAmount">0.00</span>
+            </p>
 
-        const totalAmount =
-            document.getElementById("totalAmount");
-
-        const dateError =
-            document.getElementById("dateError");
-
-        const submitBtn =
-            document.getElementById("submitBtn");
+        </div>
 
 
-        // Calculate Total Days and Total Amount
+        <!-- Payment Method Selection -->
 
-        function calculateAmount() {
+        <div class="form-group">
 
-            dateError.textContent = "";
-
-            totalDays.textContent = "0 Days";
-
-            totalAmount.textContent = "₹0.00";
-
-            submitBtn.disabled = true;
+            <div class="payment-heading">
+                Select Payment Method
+            </div>
 
 
-            // Check both dates
+            <!-- Cash Payment -->
 
-            if (!startDate.value || !endDate.value) {
+            <div class="payment-option">
 
-                return;
+                <label for="cashPayment">
+
+                    <input type="radio"
+                           id="cashPayment"
+                           name="paymentMethod"
+                           value="CASH"
+                           checked
+                           required
+                           onchange="updatePaymentNote()">
+
+                    Cash Payment
+
+                </label>
+
+                <p>
+                    Pay the full rental amount at
+                    the time of equipment pickup.
+                </p>
+
+            </div>
+
+
+            <!-- Online Payment -->
+
+            <div class="payment-option">
+
+                <label for="onlinePayment">
+
+                    <input type="radio"
+                           id="onlinePayment"
+                           name="paymentMethod"
+                           value="ONLINE"
+                           required
+                           onchange="updatePaymentNote()">
+
+                    Online Payment
+
+                </label>
+
+                <p>
+                    Pay securely using UPI, Debit Card,
+                    Credit Card or Net Banking.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Payment Instructions -->
+
+        <div class="payment-note" id="paymentNote">
+
+            Your booking request will be reviewed by
+            the admin. Pay the full amount in cash
+            at the time of equipment pickup.
+
+        </div>
+
+
+        <!-- Action Buttons -->
+
+        <button type="submit" class="btn-primary">
+            Submit Booking Request
+        </button>
+
+        <a th:href="@{/equipment/{id}(id=${equipment.id})}"
+           class="btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+
+<!-- Footer -->
+
+<div th:replace="~{common/footer :: footer}"></div>
+
+
+<script>
+
+    // Calculate Total Rental Amount
+
+    function calculateEstimate() {
+
+        const startVal =
+            document.getElementById('startDate').value;
+
+        const endDateInput =
+            document.getElementById('endDate');
+
+        const rate =
+            parseFloat(
+                document.getElementById('dailyRate').innerText
+            ) || 0;
+
+
+        if (startVal) {
+
+            endDateInput.min = startVal;
+
+            if (endDateInput.value &&
+                endDateInput.value < startVal) {
+
+                endDateInput.value = '';
             }
-
-
-            // Check past date
-
-            if (startDate.value < startDate.min) {
-
-                dateError.textContent =
-                    "Start date cannot be in the past.";
-
-                return;
-            }
-
-
-            // Check date sequence
-
-            if (endDate.value < startDate.value) {
-
-                dateError.textContent =
-                    "End date cannot be before start date.";
-
-                return;
-            }
-
-
-            // Calculate difference in milliseconds
-
-            const difference =
-                endDate.valueAsNumber - startDate.valueAsNumber;
-
-
-            // Convert milliseconds into days
-
-            const days =
-                Math.floor(difference / (1000 * 60 * 60 * 24)) + 1;
-
-
-            // Calculate rental amount
-
-            const amount = days * pricePerDay;
-
-
-            // Display total days
-
-            totalDays.textContent =
-                days + (days === 1 ? " Day" : " Days");
-
-
-            // Display total amount
-
-            totalAmount.textContent =
-                amount.toLocaleString("en-IN", {
-
-                    style: "currency",
-
-                    currency: "INR",
-
-                    minimumFractionDigits: 2
-
-                });
-
-
-            // Enable submit button
-
-            submitBtn.disabled = false;
-
         }
 
 
-        // Start Date Change
-
-        startDate.addEventListener("change", function () {
-
-            endDate.min = startDate.value || startDate.min;
-
-            calculateAmount();
-
-        });
+        const endVal = endDateInput.value;
 
 
-        // End Date Change
+        if (startVal && endVal) {
 
-        endDate.addEventListener("change", calculateAmount);
+            const start = new Date(startVal);
+            const end = new Date(endVal);
+
+            if (end >= start) {
+
+                const diffTime =
+                    end.getTime() - start.getTime();
+
+                const days =
+                    Math.floor(
+                        diffTime / (1000 * 60 * 60 * 24)
+                    ) + 1;
+
+                const total = days * rate;
 
 
-        // Initial Calculation
+                document.getElementById('totalDays')
+                    .innerText = days;
 
-        calculateAmount();
+                document.getElementById('totalAmount')
+                    .innerText = total.toFixed(2);
 
-    </script>
+                return;
+            }
+        }
+
+
+        document.getElementById('totalDays')
+            .innerText = '0';
+
+        document.getElementById('totalAmount')
+            .innerText = '0.00';
+
+    }
+
+
+    // Update Payment Instructions
+
+    function updatePaymentNote() {
+
+        const selectedMethod =
+            document.querySelector(
+                'input[name="paymentMethod"]:checked'
+            ).value;
+
+        const paymentNote =
+            document.getElementById('paymentNote');
+
+
+        if (selectedMethod === 'CASH') {
+
+            paymentNote.innerText =
+                'Your booking request will be reviewed ' +
+                'by the admin. Pay the full amount in ' +
+                'cash at the time of equipment pickup.';
+
+        } else {
+
+            paymentNote.innerText =
+                'Your booking request will be reviewed ' +
+                'by the admin. After approval, you can ' +
+                'pay the full amount online using Razorpay.';
+
+        }
+    }
+
+</script>
 
 </body>
-
 </html>
+
 
 <!-- <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">

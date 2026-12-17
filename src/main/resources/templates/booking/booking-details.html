@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en"
       xmlns:th="http://www.thymeleaf.org">
@@ -7,155 +8,226 @@
     <meta charset="UTF-8">
 
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+          content="width=device-width, initial-scale=1">
 
-    <title>Booking Details | FarmShare</title>
+    <!-- CSRF Protection -->
+
+    <meta name="_csrf"
+          th:content="${_csrf.token}">
+
+    <meta name="_csrf_header"
+          th:content="${_csrf.headerName}">
+
+    <title>Booking Details - FarmShare</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
 
     <link rel="stylesheet"
           th:href="@{/css/farmshare.css}">
 
-    <link rel="stylesheet"
-          th:href="@{/css/admin.css}">
-
-
     <style>
 
-        /* Booking Details Container */
-
-        .booking-details-box {
-            max-width: 800px;
-            width: 100%;
-            background-color: white;
-            padding: 30px;
-            margin: 20px auto;
+        .details-card {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 24px;
+            border: 1px solid #ddd;
             border-radius: 8px;
-            border-top: 4px solid #5C8A2B;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            background: #fff;
         }
 
-
-        /* Booking Heading */
-
-        .booking-details-box h2 {
-            color: #496B1D;
-            font-size: 23px;
-            margin-bottom: 20px;
-        }
-
-
-        /* Equipment Information */
-
-        .equipment-info {
-            background-color: #EEF7D8;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 25px;
-        }
-
-        .equipment-info h3 {
-            color: #496B1D;
-            font-size: 20px;
-            margin-bottom: 15px;
-        }
-
-        .equipment-info p {
-            margin-bottom: 10px;
-            color: #102E18;
-            font-size: 15px;
-        }
-
-
-        /* Booking Information */
-
-        .booking-row {
+        .row {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 15px;
-            padding: 15px 0;
-            border-bottom: 1px solid #E4E8D8;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
         }
 
-        .booking-label {
-            font-size: 15px;
-            font-weight: bold;
-            color: #102E18;
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 16px;
         }
 
-        .booking-value {
-            font-size: 15px;
-            color: #50604B;
-            text-align: right;
+        .alert-error {
+            background: #fdecea;
+            color: #b71c1c;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 16px;
         }
 
+        .alert-info {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
 
-        /* Total Amount */
-
-        .total-amount {
-            background-color: #FFF3C4;
-            padding: 15px;
-            border-radius: 6px;
+        .actions {
             margin-top: 20px;
-            font-weight: bold;
-        }
-
-        .total-amount .booking-label,
-        .total-amount .booking-value {
-            color: #102E18;
-            font-size: 18px;
-        }
-
-
-        /* Action Buttons */
-
-        .booking-buttons {
             display: flex;
+            gap: 12px;
             align-items: center;
             flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 25px;
         }
 
+        .btn-danger {
+            background: #c62828;
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
 
-        /* Booking Status Message */
+        .btn-back {
+            background: #555;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 4px;
+        }
 
-        .booking-message {
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-paid,
+        .status-accepted {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-active {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .status-completed {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-cancelled,
+        .status-rejected {
+            background: #fdecea;
+            color: #c62828;
+        }
+
+        .method-badge {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .amount {
+            color: #2e7d32;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .payment-box {
             margin-top: 20px;
-            padding: 15px;
-            background-color: #F5F8EF;
-            border-radius: 6px;
+            padding: 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+
+        .payment-box h3 {
+            margin-top: 0;
+            font-size: 17px;
+        }
+
+        .payment-box p {
             font-size: 14px;
-            color: #496B1D;
             line-height: 1.6;
         }
 
+        .payment-success {
+            background: #e8f5e9;
+            border-color: #a5d6a7;
+            color: #1b5e20;
+        }
 
-        /* Responsive Design */
+        .online-payment-box {
+            background: #f1f8e9;
+            border: 1px solid #aed581;
+        }
 
-        @media (max-width: 768px) {
+        .pay-btn {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            width: 100%;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 600;
+            margin-top: 15px;
+        }
 
-            .booking-details-box {
-                padding: 20px;
-            }
+        .pay-btn:hover {
+            background: #1b5e20;
+        }
 
-            .booking-row {
-                flex-wrap: wrap;
-                gap: 10px;
-            }
+        .refresh-btn {
+            background: #1565c0;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            width: 100%;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
 
-            .booking-buttons {
-                flex-direction: column;
-                align-items: stretch;
-            }
+        .refresh-btn:hover {
+            background: #0d47a1;
+        }
 
-            .booking-buttons a {
-                text-align: center;
-            }
+        button:disabled {
+            background: #bdbdbd !important;
+            color: #666 !important;
+            cursor: not-allowed;
+        }
 
-            .booking-buttons button {
-                width: 100%;
-            }
+        .secure-text {
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            margin-top: 12px;
+        }
 
+        .transaction-id {
+            font-size: 13px;
+            overflow-wrap: anywhere;
+            text-align: right;
+        }
+
+        .payment-message {
+            margin-top: 16px;
         }
 
     </style>
@@ -165,323 +237,1074 @@
 <body>
 
 
-    <!-- Common User Sidebar -->
+<!-- Navbar -->
 
-    <div th:replace="~{user/dashboard :: userSidebar}">
+<div th:replace="~{common/navbar :: navbar}"></div>
+
+
+<div class="details-card">
+
+    <h2 th:text="'Booking #' + ${booking.id}">
+        Booking #1
+    </h2>
+
+
+    <!-- Success Message -->
+
+    <div th:if="${successMessage}"
+         class="alert-success"
+         th:text="${successMessage}">
     </div>
 
 
-    <!-- Main Content -->
+    <!-- Error Message -->
 
-    <div class="content">
+    <div th:if="${errorMessage}"
+         class="alert-error"
+         th:text="${errorMessage}">
+    </div>
 
-        <h1>Booking Details</h1>
 
-        <p class="page-description">
-            View your equipment booking and payment details.
+    <!-- Equipment Name -->
+
+    <div class="row">
+
+        <strong>Equipment:</strong>
+
+        <span th:text="${booking.equipment.name}">
+            Tractor
+        </span>
+
+    </div>
+
+
+    <!-- Equipment Category -->
+
+    <div class="row">
+
+        <strong>Category:</strong>
+
+        <span th:text="${booking.equipment.category}">
+            Tractor
+        </span>
+
+    </div>
+
+
+    <!-- Pickup Location -->
+
+    <div class="row">
+
+        <strong>Pickup Location:</strong>
+
+        <span th:text="${booking.equipment.location}">
+            Pune
+        </span>
+
+    </div>
+
+
+    <!-- Rental Period -->
+
+    <div class="row">
+
+        <strong>Rental Period:</strong>
+
+        <span th:text="${booking.startDate}
+                     + ' to '
+                     + ${booking.endDate}">
+        </span>
+
+    </div>
+
+
+    <!-- Total Rental Days -->
+
+    <div class="row">
+
+        <strong>Total Rental Days:</strong>
+
+        <span th:text="${totalDays} + ' Days'">
+            3 Days
+        </span>
+
+    </div>
+
+
+    <!-- Daily Rate -->
+
+    <div class="row">
+
+        <strong>Daily Rate:</strong>
+
+        <span th:text="'Rs. '
+                    + ${booking.equipment.pricePerDay}">
+        </span>
+
+    </div>
+
+
+    <!-- Total Amount -->
+
+    <div class="row">
+
+        <strong>Total Amount:</strong>
+
+        <span class="amount"
+              th:text="'Rs. ' + ${booking.totalAmount}">
+        </span>
+
+    </div>
+
+
+    <!-- Booking Status -->
+
+    <div class="row">
+
+        <strong>Booking Status:</strong>
+
+        <span class="status-badge"
+
+              th:classappend="|status-${booking.bookingStatus.name().toLowerCase()}|"
+
+              th:text="${booking.bookingStatus}">
+        </span>
+
+    </div>
+
+
+    <!-- Payment Method -->
+
+    <div class="row">
+
+        <strong>Payment Method:</strong>
+
+        <span class="method-badge"
+
+              th:text="${booking.paymentMethod != null
+                    ? booking.paymentMethod.name()
+                    : 'NOT SELECTED'}">
+
+        </span>
+
+    </div>
+
+
+    <!-- Payment Status -->
+
+    <div class="row">
+
+        <strong>Payment Status:</strong>
+
+        <span class="status-badge"
+
+              th:classappend="${booking.paymentStatus.name()
+                    == 'PAID'
+                    ? 'status-paid'
+                    : 'status-pending'}"
+
+              th:text="${booking.paymentStatus}">
+
+        </span>
+
+    </div>
+
+
+    <!-- Razorpay Transaction ID -->
+
+    <div class="row"
+         th:if="${booking.razorpayPaymentId != null}">
+
+        <strong>Transaction ID:</strong>
+
+        <span class="transaction-id"
+              th:text="${booking.razorpayPaymentId}">
+
+        </span>
+
+    </div>
+
+
+    <!-- ================================== -->
+    <!-- WAITING FOR ADMIN APPROVAL -->
+    <!-- ================================== -->
+
+    <div class="payment-box"
+
+         th:if="${booking.bookingStatus.name()
+                    == 'PENDING'}">
+
+        <h3>Waiting for Admin Approval</h3>
+
+        <p>
+            Your booking request is under review.
+
+            Payment will be available after the
+            admin accepts your booking.
+        </p>
+
+    </div>
+
+
+    <!-- ================================== -->
+    <!-- CASH PAYMENT -->
+    <!-- ================================== -->
+
+    <div class="payment-box"
+
+         th:if="${booking.bookingStatus.name()
+                    == 'ACCEPTED'
+
+                 and booking.paymentStatus.name()
+                    == 'PENDING'
+
+                 and booking.paymentMethod != null
+
+                 and booking.paymentMethod.name()
+                    == 'CASH'}">
+
+        <h3>Cash Payment</h3>
+
+        <p>
+
+            Please pay the full rental amount of
+
+            <strong th:text="'Rs. '
+                         + ${booking.totalAmount}">
+            </strong>
+
+            at the time of equipment pickup.
+
+        </p>
+
+        <p>
+
+            The admin will confirm your payment
+            before handing over the equipment.
+
+        </p>
+
+    </div>
+
+
+    <!-- ================================== -->
+    <!-- ONLINE PAYMENT -->
+    <!-- ================================== -->
+
+    <div class="payment-box online-payment-box"
+
+         id="onlinePaymentBox"
+
+         th:if="${booking.bookingStatus.name()
+                    == 'ACCEPTED'
+
+                 and booking.paymentStatus.name()
+                    == 'PENDING'
+
+                 and booking.paymentMethod != null
+
+                 and booking.paymentMethod.name()
+                    == 'ONLINE'}"
+
+         th:attr="
+             data-booking-id=${booking.id},
+             data-create-url=@{/payments/create-order/{id}(id=${booking.id})},
+             data-verify-url=@{/payments/verify},
+             data-refresh-url=@{/payments/refresh/{id}(id=${booking.id})}">
+
+
+        <h3>Online Payment</h3>
+
+        <p>
+
+            Your booking has been accepted.
+
+            Complete the full online payment
+            before collecting your equipment.
+
         </p>
 
 
-        <!-- Success Message -->
+        <!-- Pay Now Button -->
 
-        <div class="notice success"
-             th:if="${successMessage}"
-             th:text="${successMessage}"
-             role="status">
-        </div>
+        <button type="button"
 
+                id="payNowBtn"
 
-        <!-- Error Message -->
+                class="pay-btn"
 
-        <div class="notice error"
-             th:if="${errorMessage}"
-             th:text="${errorMessage}"
-             role="alert">
-        </div>
+                onclick="startPayment()">
 
+            Pay ₹<span th:text="${booking.totalAmount}">
+            </span> Now
 
-        <!-- Booking Details Box -->
+        </button>
 
-        <div class="booking-details-box">
 
+        <!-- Refresh Payment Status -->
 
-            <!-- Booking ID -->
+        <button type="button"
 
-            <h2>
+                id="refreshPaymentBtn"
 
-                Booking ID :
-                <span th:text="${booking.id}">
-                </span>
+                class="refresh-btn"
 
-            </h2>
+                onclick="refreshPaymentStatus()">
 
+            Refresh Payment Status
 
-            <!-- Equipment Information -->
+        </button>
 
-            <div class="equipment-info">
 
-                <h3 th:text="${booking.equipment.name}">
-                </h3>
+        <p class="secure-text">
 
+            Secure payments powered by Razorpay.
+            Available payment methods may vary.
 
-                <!-- Category -->
+        </p>
 
-                <p>
 
-                    <strong>Category:</strong>
+        <!-- Dynamic Payment Message -->
 
-                    <span th:text="${booking.equipment.category}">
-                    </span>
+        <div id="paymentMessage"
 
-                </p>
+             class="payment-message"
 
+             role="status"
 
-                <!-- Location -->
+             aria-live="polite"
 
-                <p>
-
-                    <strong>Location:</strong>
-
-                    <span th:text="${booking.equipment.location}">
-                    </span>
-
-                </p>
-
-
-                <!-- Rental Price Per Day -->
-
-                <p>
-
-                    <strong>Price Per Day:</strong>
-
-                    ₹<span th:text="${#numbers.formatDecimal(
-                        booking.totalAmount.doubleValue() / totalDays,
-                        1,
-                        'COMMA',
-                        2,
-                        'POINT')}">
-                    </span>
-
-                </p>
-
-            </div>
-
-
-            <!-- Rental Information -->
-
-            <h3>Rental Information</h3>
-
-
-            <!-- Start Date -->
-
-            <div class="booking-row">
-
-                <span class="booking-label">
-                    Rental Start Date
-                </span>
-
-                <span class="booking-value"
-                      th:text="${#temporals.format(
-                          booking.startDate,
-                          'dd MMM yyyy')}">
-                </span>
-
-            </div>
-
-
-            <!-- End Date -->
-
-            <div class="booking-row">
-
-                <span class="booking-label">
-                    Rental End Date
-                </span>
-
-                <span class="booking-value"
-                      th:text="${#temporals.format(
-                          booking.endDate,
-                          'dd MMM yyyy')}">
-                </span>
-
-            </div>
-
-
-            <!-- Total Days -->
-
-            <div class="booking-row">
-
-                <span class="booking-label">
-                    Total Rental Days
-                </span>
-
-                <span class="booking-value">
-
-                    <span th:text="${totalDays}">
-                    </span>
-
-                    <span th:text="${totalDays == 1 ? 'Day' : 'Days'}">
-                    </span>
-
-                </span>
-
-            </div>
-
-
-            <!-- Booking Status -->
-
-            <div class="booking-row">
-
-                <span class="booking-label">
-                    Booking Status
-                </span>
-
-                <span class="badge"
-                      th:classappend="|badge-${booking.bookingStatus.name().toLowerCase()}|"
-                      th:text="${booking.bookingStatus}">
-                </span>
-
-            </div>
-
-
-            <!-- Payment Status -->
-
-            <div class="booking-row">
-
-                <span class="booking-label">
-                    Payment Status
-                </span>
-
-                <span class="badge"
-                      th:classappend="|badge-${booking.paymentStatus.name().toLowerCase()}|"
-                      th:text="${booking.paymentStatus}">
-                </span>
-
-            </div>
-
-
-            <!-- Total Amount -->
-
-            <div class="booking-row total-amount">
-
-                <span class="booking-label">
-                    Total Amount
-                </span>
-
-                <span class="booking-value">
-
-                    ₹<span th:text="${#numbers.formatDecimal(
-                        booking.totalAmount,
-                        1,
-                        'COMMA',
-                        2,
-                        'POINT')}">
-                    </span>
-
-                </span>
-
-            </div>
-
-
-            <!-- Booking Status Messages -->
-
-            <div class="booking-message"
-                 th:switch="${booking.bookingStatus.name()}">
-
-
-                <p th:case="'PENDING'">
-
-                    Your booking request is waiting
-                    for admin approval.
-
-                </p>
-
-
-                <p th:case="'ACCEPTED'">
-
-                    Your booking request has been approved.
-                    Please complete the payment and collect
-                    the equipment.
-
-                </p>
-
-
-                <p th:case="'ACTIVE'">
-
-                    Your rental is currently active.
-                    Please return the equipment on time.
-
-                </p>
-
-
-                <p th:case="'COMPLETED'">
-
-                    Your rental has been completed successfully.
-                    Thank you for using FarmShare.
-
-                </p>
-
-
-                <p th:case="'REJECTED'">
-
-                    Your booking request has been rejected
-                    by the administrator.
-
-                </p>
-
-
-                <p th:case="'CANCELLED'">
-
-                    Your booking has been cancelled.
-
-                </p>
-
-            </div>
-
-
-            <!-- Action Buttons -->
-
-            <div class="booking-buttons">
-
-
-                <!-- Back to My Bookings -->
-
-                <a th:href="@{/bookings/my}"
-                   class="view-btn">
-
-                    Back to My Bookings
-
-                </a>
-
-
-                <!-- Cancel Booking -->
-
-                <form th:if="${booking.bookingStatus.name() == 'PENDING'
-                              or booking.bookingStatus.name() == 'ACCEPTED'}"
-
-                      th:action="@{/bookings/cancel/{id}(id=${booking.id})}"
-
-                      method="post"
-
-                      onsubmit="return confirm('Are you sure you want to cancel this booking?')">
-
-                    <button type="submit"
-                            class="delete-btn">
-
-                        Cancel Booking
-
-                    </button>
-
-                </form>
-
-            </div>
+             hidden>
 
         </div>
 
     </div>
+
+
+    <!-- ================================== -->
+    <!-- PAYMENT SUCCESSFUL -->
+    <!-- ================================== -->
+
+    <div class="payment-box payment-success"
+
+         th:if="${booking.paymentStatus.name()
+                    == 'PAID'}">
+
+        <h3>Payment Successful</h3>
+
+        <p>
+
+            Full payment of
+
+            <strong th:text="'Rs. '
+                         + ${booking.totalAmount}">
+            </strong>
+
+            has been received.
+
+        </p>
+
+
+        <p th:if="${booking.bookingStatus.name()
+                    == 'ACCEPTED'}">
+
+            Your payment is complete.
+
+            Please collect your equipment.
+            The admin will confirm the handover.
+
+        </p>
+
+
+        <p th:if="${booking.bookingStatus.name()
+                    == 'ACTIVE'}">
+
+            Equipment has been handed over.
+            Your rental is currently active.
+
+        </p>
+
+
+        <p th:if="${booking.bookingStatus.name()
+                    == 'COMPLETED'}">
+
+            Your rental has been completed successfully.
+
+        </p>
+
+    </div>
+
+
+    <!-- ================================== -->
+    <!-- BOOKING REJECTED -->
+    <!-- ================================== -->
+
+    <div class="payment-box"
+
+         th:if="${booking.bookingStatus.name()
+                    == 'REJECTED'}">
+
+        <h3>Booking Rejected</h3>
+
+        <p>
+
+            Your booking request has been
+            rejected by the admin.
+
+        </p>
+
+    </div>
+
+
+    <!-- ================================== -->
+    <!-- BOOKING CANCELLED -->
+    <!-- ================================== -->
+
+    <div class="payment-box"
+
+         th:if="${booking.bookingStatus.name()
+                    == 'CANCELLED'}">
+
+        <h3>Booking Cancelled</h3>
+
+        <p>This booking has been cancelled.</p>
+
+    </div>
+
+
+    <!-- ================================== -->
+    <!-- ACTION BUTTONS -->
+    <!-- ================================== -->
+
+    <div class="actions">
+
+        <a th:href="@{/bookings/my}"
+           class="btn-back">
+
+            Back to My Bookings
+
+        </a>
+
+
+        <!-- Cancel Unpaid Booking -->
+
+        <form th:if="${(
+                    booking.bookingStatus.name() == 'PENDING'
+                    or
+                    booking.bookingStatus.name() == 'ACCEPTED'
+                    )
+                    and booking.paymentStatus.name() == 'PENDING'
+                    and booking.razorpayOrderId == null}"
+
+              th:action="@{/bookings/cancel/{id}(id=${booking.id})}"
+
+              method="post"
+
+              onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+
+            <button type="submit"
+                    class="btn-danger">
+
+                Cancel Booking
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- Footer -->
+
+<div th:replace="~{common/footer :: footer}"></div>
+
+
+<!-- ================================== -->
+<!-- RAZORPAY CHECKOUT SDK -->
+<!-- ================================== -->
+
+<script src="https://checkout.razorpay.com/v1/checkout.js">
+</script>
+
+
+<script>
+
+    let paymentBusy = false;
+
+    let verificationStarted = false;
+
+    let paymentUncertain = false;
+
+
+    // ==================================
+    // GET PAYMENT BOX
+    // ==================================
+
+    function getPaymentBox() {
+
+        return document.getElementById(
+            'onlinePaymentBox'
+        );
+
+    }
+
+
+    // ==================================
+    // DISPLAY PAYMENT MESSAGE
+    // ==================================
+
+    function showPaymentMessage(message, type) {
+
+        const messageBox =
+            document.getElementById(
+                'paymentMessage'
+            );
+
+        if (!messageBox) {
+            return;
+        }
+
+        messageBox.hidden = false;
+
+        messageBox.className =
+            'payment-message alert-' + type;
+
+        messageBox.textContent = message;
+
+    }
+
+
+    // ==================================
+    // ENABLE / DISABLE PAYMENT BUTTONS
+    // ==================================
+
+    function setPaymentBusy(busy) {
+
+        paymentBusy = busy;
+
+        const payButton =
+            document.getElementById('payNowBtn');
+
+        const refreshButton =
+            document.getElementById('refreshPaymentBtn');
+
+
+        if (payButton) {
+
+            payButton.disabled =
+                busy || paymentUncertain;
+
+        }
+
+        if (refreshButton) {
+
+            refreshButton.disabled = busy;
+
+        }
+
+    }
+
+
+    // ==================================
+    // SEND SECURE POST REQUEST
+    // ==================================
+
+    async function sendPostRequest(url, body) {
+
+        const csrfToken =
+            document.querySelector(
+                'meta[name="_csrf"]'
+            ).content;
+
+
+        const csrfHeader =
+            document.querySelector(
+                'meta[name="_csrf_header"]'
+            ).content;
+
+
+        const headers = {
+
+            'Accept': 'application/json',
+
+            'Content-Type': 'application/json'
+
+        };
+
+
+        headers[csrfHeader] = csrfToken;
+
+
+        const options = {
+
+            method: 'POST',
+
+            headers: headers,
+
+            credentials: 'same-origin'
+
+        };
+
+
+        if (body !== undefined) {
+
+            options.body = JSON.stringify(body);
+
+        }
+
+
+        const response = await fetch(
+            url,
+            options
+        );
+
+
+        // Check expired login session
+
+        if (response.redirected
+                || response.status === 401) {
+
+            throw new Error(
+                'Your session may have expired. Please log in again.'
+            );
+
+        }
+
+
+        const contentType =
+            response.headers.get('content-type') || '';
+
+
+        if (!contentType.includes('application/json')) {
+
+            throw new Error(
+                'Unexpected server response. Please check login and server logs.'
+            );
+
+        }
+
+
+        const data = await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+
+                data.message
+                || 'Unable to process your request.'
+
+            );
+
+        }
+
+
+        return data;
+
+    }
+
+
+    // ==================================
+    // START RAZORPAY PAYMENT
+    // ==================================
+
+    async function startPayment() {
+
+        if (paymentBusy || paymentUncertain) {
+            return;
+        }
+
+
+        const paymentBox = getPaymentBox();
+
+
+        if (!paymentBox) {
+            return;
+        }
+
+
+        if (typeof Razorpay === 'undefined') {
+
+            showPaymentMessage(
+
+                'Razorpay could not load. Check your internet connection.',
+
+                'error'
+
+            );
+
+            return;
+
+        }
+
+
+        setPaymentBusy(true);
+
+        verificationStarted = false;
+
+
+        showPaymentMessage(
+
+            'Creating secure payment order...',
+
+            'info'
+
+        );
+
+
+        try {
+
+            // Create order from backend
+
+            const order = await sendPostRequest(
+
+                paymentBox.dataset.createUrl
+
+            );
+
+
+            if (!order.razorpayOrderId
+                    || !order.keyId) {
+
+                throw new Error(
+                    'Invalid payment order received.'
+                );
+
+            }
+
+
+            // Razorpay Checkout Options
+
+            const options = {
+
+                key: order.keyId,
+
+                amount: order.amount,
+
+                currency: order.currency,
+
+                name: 'FarmShare',
+
+                description:
+                    'Full equipment rental payment',
+
+                order_id:
+                    order.razorpayOrderId,
+
+
+                // Customer Details
+
+                prefill: {
+
+                    name: order.customerName || '',
+
+                    email: order.customerEmail || '',
+
+                    contact: order.customerPhone || ''
+
+                },
+
+
+                theme: {
+
+                    color: '#2e7d32'
+
+                },
+
+
+                // Successful Checkout
+
+                handler: async function(response) {
+
+                    verificationStarted = true;
+
+                    await verifyPayment(response);
+
+                },
+
+
+                // Checkout Closed
+
+                modal: {
+
+                    ondismiss: function() {
+
+                        if (!verificationStarted) {
+
+                            setPaymentBusy(false);
+
+                            showPaymentMessage(
+
+                                'Checkout closed. If money was deducted, refresh payment status before retrying.',
+
+                                'info'
+
+                            );
+
+                        }
+
+                    }
+
+                }
+
+            };
+
+
+            // Initialize Razorpay
+
+            const razorpayCheckout =
+                new Razorpay(options);
+
+
+            // Payment Failed
+
+            razorpayCheckout.on(
+
+                'payment.failed',
+
+                function(response) {
+
+                    showPaymentMessage(
+
+                        response.error?.description
+                        || 'Payment failed. Please try again.',
+
+                        'error'
+
+                    );
+
+                }
+
+            );
+
+
+            showPaymentMessage(
+
+                'Opening Razorpay Checkout...',
+
+                'info'
+
+            );
+
+
+            // Open Payment Popup
+
+            razorpayCheckout.open();
+
+
+        } catch(error) {
+
+            showPaymentMessage(
+
+                error.message
+                || 'Unable to start payment.',
+
+                'error'
+
+            );
+
+            setPaymentBusy(false);
+
+        }
+
+    }
+
+
+    // ==================================
+    // VERIFY RAZORPAY PAYMENT
+    // ==================================
+
+    async function verifyPayment(response) {
+
+        const paymentBox = getPaymentBox();
+
+
+        paymentUncertain = true;
+
+        setPaymentBusy(true);
+
+
+        showPaymentMessage(
+
+            'Verifying your payment. Please do not close this page.',
+
+            'info'
+
+        );
+
+
+        try {
+
+            const verificationRequest = {
+
+                bookingId: Number(
+                    paymentBox.dataset.bookingId
+                ),
+
+                razorpayOrderId:
+                    response.razorpay_order_id,
+
+                razorpayPaymentId:
+                    response.razorpay_payment_id,
+
+                razorpaySignature:
+                    response.razorpay_signature
+
+            };
+
+
+            const result = await sendPostRequest(
+
+                paymentBox.dataset.verifyUrl,
+
+                verificationRequest
+
+            );
+
+
+            if (result.success
+                    && result.paymentStatus === 'PAID') {
+
+                showPaymentMessage(
+
+                    'Payment completed successfully!',
+
+                    'success'
+
+                );
+
+
+                // Reload booking from database
+
+                window.location.reload();
+
+                return;
+
+            }
+
+
+            throw new Error(
+
+                result.message
+                || 'Payment verification is pending.'
+
+            );
+
+
+        } catch(error) {
+
+            showPaymentMessage(
+
+                error.message
+                + ' Please refresh payment status before paying again.',
+
+                'error'
+
+            );
+
+        } finally {
+
+            setPaymentBusy(false);
+
+        }
+
+    }
+
+
+    // ==================================
+    // REFRESH PAYMENT STATUS
+    // ==================================
+
+    async function refreshPaymentStatus() {
+
+        if (paymentBusy) {
+            return;
+        }
+
+
+        const paymentBox = getPaymentBox();
+
+
+        setPaymentBusy(true);
+
+
+        showPaymentMessage(
+
+            'Checking payment status with Razorpay...',
+
+            'info'
+
+        );
+
+
+        try {
+
+            const result = await sendPostRequest(
+
+                paymentBox.dataset.refreshUrl
+
+            );
+
+
+            if (result.paymentStatus === 'PAID') {
+
+                showPaymentMessage(
+
+                    'Payment verified successfully!',
+
+                    'success'
+
+                );
+
+
+                window.location.reload();
+
+                return;
+
+            }
+
+
+            showPaymentMessage(
+
+                paymentUncertain
+
+                ? 'Payment capture is still pending. Please check again or contact support.'
+
+                : 'Payment has not been completed yet.',
+
+                'info'
+
+            );
+
+
+        } catch(error) {
+
+            showPaymentMessage(
+
+                error.message
+                || 'Unable to refresh payment status.',
+
+                'error'
+
+            );
+
+        } finally {
+
+            setPaymentBusy(false);
+
+        }
+
+    }
+
+</script>
 
 </body>
 
 </html>
+
+
 
 <!-- <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">

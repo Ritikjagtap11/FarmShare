@@ -19,6 +19,8 @@ import com.farmshare.repository.UserRepository;
 
 import lombok.RequiredArgsConstructor;
 
+import com.farmshare.enums.PaymentMethod;
+
 @Service
 @RequiredArgsConstructor
 public class BookingService {
@@ -39,8 +41,19 @@ public class BookingService {
     }
 
     // Create a new PENDING booking
+    
     @Transactional
-    public Booking createBooking(Long equipmentId, String userEmail, LocalDate startDate, LocalDate endDate) {
+    public Booking createBooking(
+            Long equipmentId,
+            String userEmail,
+            LocalDate startDate,
+            LocalDate endDate,
+            PaymentMethod paymentMethod) {
+    	if (paymentMethod == null) {
+    	    throw new IllegalArgumentException(
+    	        "Please select a payment method."
+    	    );
+    	}
         if (startDate == null || endDate == null) {
             throw new IllegalArgumentException("Start date and end date are required.");
         }
@@ -70,12 +83,25 @@ public class BookingService {
         long inclusiveDays = ChronoUnit.DAYS.between(startDate, endDate) + 1;
         BigDecimal totalAmount = equipment.getPricePerDay().multiply(BigDecimal.valueOf(inclusiveDays));
 
+//        Booking booking = Booking.builder()
+//                .startDate(startDate)
+//                .endDate(endDate)
+//                .totalAmount(totalAmount)
+//                .bookingStatus(BookingStatus.PENDING)
+//                .paymentStatus(PaymentStatus.PENDING)
+//                .user(user)
+//                .equipment(equipment)
+//                .build();
+//
+//        return bookingRepository.save(booking);
+        
         Booking booking = Booking.builder()
                 .startDate(startDate)
                 .endDate(endDate)
                 .totalAmount(totalAmount)
                 .bookingStatus(BookingStatus.PENDING)
                 .paymentStatus(PaymentStatus.PENDING)
+                .paymentMethod(paymentMethod)
                 .user(user)
                 .equipment(equipment)
                 .build();
@@ -103,17 +129,71 @@ public class BookingService {
     }
 
     // Cancel eligible booking (PENDING or ACCEPTED)
-    @Transactional
-    public void cancelBooking(Long bookingId, String userEmail) {
-        Booking booking = getBookingDetailsForUser(bookingId, userEmail);
 
-        if (booking.getBookingStatus() != BookingStatus.PENDING
-                && booking.getBookingStatus() != BookingStatus.ACCEPTED) {
-            throw new IllegalStateException(
-                    "Only PENDING or ACCEPTED bookings can be cancelled. Current status: " + booking.getBookingStatus());
-        }
+@Transactional
+public void cancelBooking(Long bookingId, String userEmail) {
 
-        booking.setBookingStatus(BookingStatus.CANCELLED);
-        bookingRepository.save(booking);
+    // Fetch booking with write lock
+
+    Booking booking = bookingRepository
+            .findByIdForUpdate(bookingId)
+            .orElseThrow(() ->
+                    new IllegalArgumentException(
+                            "Booking not found."
+                    )
+            );
+
+
+    // Validate booking ownership
+
+    if (!booking.getUser().getEmail()
+            .equalsIgnoreCase(userEmail)) {
+
+        throw new SecurityException(
+                "You are not authorized to cancel this booking."
+        );
     }
+
+
+    // Check payment status
+
+    if (booking.getPaymentStatus() == PaymentStatus.PAID) {
+
+        throw new IllegalStateException(
+                "Paid bookings cannot be cancelled directly. Please contact admin."
+        );
+    }
+
+
+    // Check if online payment order exists
+
+    if (booking.getRazorpayOrderId() != null) {
+
+        throw new IllegalStateException(
+                "An online payment order already exists. Please contact admin for cancellation."
+        );
+    }
+
+
+    // Validate booking status
+
+    if (booking.getBookingStatus() != BookingStatus.PENDING
+            && booking.getBookingStatus() != BookingStatus.ACCEPTED) {
+
+        throw new IllegalStateException(
+                "Only pending or accepted bookings can be cancelled."
+        );
+    }
+
+
+    // Update booking status
+
+    booking.setBookingStatus(BookingStatus.CANCELLED);
+
+
+    // Save booking
+
+    bookingRepository.save(booking);
+}
+
 }

@@ -60,12 +60,15 @@ public class SecurityConfig {
                     "/v3/api-docs/**"
                 ).permitAll()
 
-                // Admin-only operations
+                /// Admin-only operations
                 .requestMatchers("/admin/**").hasRole("ADMIN")
 
-                // User-only operations
-                .requestMatchers("/user/**").hasRole("USER")
-                .requestMatchers("/bookings/**").hasRole("USER")
+	             // User-only operations
+	             .requestMatchers("/user/**").hasRole("USER")
+	             .requestMatchers("/bookings/**").hasRole("USER")
+	
+	             // Razorpay payment operations
+	             .requestMatchers("/payments/**").hasRole("USER")
 
                 // Public marketplace browsing
                 .requestMatchers(

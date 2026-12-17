@@ -13,6 +13,10 @@ import com.farmshare.entities.Booking;
 import com.farmshare.enums.BookingStatus;
 import com.farmshare.enums.PaymentStatus;
 
+//Razorpay
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.Lock;
+
 public interface BookingRepository
         extends JpaRepository<Booking, Long> {
 
@@ -77,6 +81,10 @@ public interface BookingRepository
             """)
     java.math.BigDecimal calculateRevenueByPaymentStatus(
             @Param("paymentStatus") PaymentStatus paymentStatus);
+    
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT b FROM Booking b WHERE b.id = :id")
+    Optional<Booking> findByIdForUpdate(@Param("id") Long id);
 
 }
 //

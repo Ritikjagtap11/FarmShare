@@ -1,3 +1,4 @@
+
 package com.farmshare.service;
 
 import java.math.BigDecimal;
@@ -11,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.farmshare.entities.Booking;
 import com.farmshare.enums.BookingStatus;
+import com.farmshare.enums.PaymentMethod;
 import com.farmshare.enums.PaymentStatus;
 import com.farmshare.repository.BookingRepository;
 import com.farmshare.repository.EquipmentRepository;
@@ -75,40 +77,57 @@ public class AdminBookingService {
     public DashboardStats getDashboardStats() {
 
         // Total registered accounts
+
         long totalUsers = userRepository.count();
 
+
         // Total equipment
+
         long totalEquipment = equipmentRepository.count();
 
+
         // Total bookings
+
         long totalBookings = bookingRepository.count();
 
+
         // Pending bookings
+
         long pendingBookings =
                 bookingRepository.countByBookingStatus(
                         BookingStatus.PENDING);
 
+
         // Accepted bookings
+
         long acceptedBookings =
                 bookingRepository.countByBookingStatus(
                         BookingStatus.ACCEPTED);
 
+
         // Active rentals
+
         long activeRentals =
                 bookingRepository.countByBookingStatus(
                         BookingStatus.ACTIVE);
 
+
         // Completed rentals
+
         long completedRentals =
                 bookingRepository.countByBookingStatus(
                         BookingStatus.COMPLETED);
 
-        // Total paid revenue
+
+        // Total paid revenue (CASH + ONLINE)
+
         BigDecimal totalRevenue =
                 bookingRepository.calculateRevenueByPaymentStatus(
                         PaymentStatus.PAID);
 
+
         // Latest 5 bookings
+
         List<Booking> recentBookings =
                 bookingRepository.findTop5ByOrderByIdDesc();
 
@@ -147,7 +166,6 @@ public class AdminBookingService {
         return bookingRepository
                 .findByBookingStatusOrderByStartDateAsc(
                         BookingStatus.PENDING);
-
     }
 
 
@@ -190,7 +208,6 @@ public class AdminBookingService {
                 )
 
                 .toList();
-
     }
 
 
@@ -224,7 +241,6 @@ public class AdminBookingService {
                         "Cannot approve: these dates overlap an accepted or active rental for the same equipment."
 
                 );
-
             }
 
             booking.setBookingStatus(
@@ -246,11 +262,70 @@ public class AdminBookingService {
                     "Unknown decision. Choose approve or reject."
 
             );
-
         }
 
         return bookingRepository.save(booking);
+    }
 
+
+    // =====================================
+    // MARK CASH PAYMENT AS PAID
+    // PENDING -> PAID
+    // =====================================
+
+    public void markAsPaid(Long bookingId) {
+
+        Booking booking = getBooking(bookingId);
+
+
+        // Booking must be accepted
+
+        requireStatus(
+
+                booking,
+
+                BookingStatus.ACCEPTED,
+
+                "Booking must be accepted before payment."
+
+        );
+
+
+        // Manual payment only allowed for CASH
+
+        if (booking.getPaymentMethod()
+                != PaymentMethod.CASH) {
+
+            throw new IllegalStateException(
+
+                    "Only cash payments can be marked as paid manually."
+
+            );
+        }
+
+
+        // Prevent duplicate payment
+
+        if (booking.getPaymentStatus()
+                == PaymentStatus.PAID) {
+
+            throw new IllegalStateException(
+
+                    "Payment is already completed."
+
+            );
+        }
+
+
+        // Update payment status
+
+        booking.setPaymentStatus(
+                PaymentStatus.PAID);
+
+
+        // Save payment status
+
+        bookingRepository.save(booking);
     }
 
 
@@ -259,11 +334,12 @@ public class AdminBookingService {
     // ACCEPTED -> ACTIVE
     // =====================================
 
-    public Booking confirmHandover(
-            Long id,
-            boolean paymentReceived) {
+    public Booking confirmHandover(Long id) {
 
         Booking booking = getBooking(id);
+
+
+        // Booking must be accepted
 
         requireStatus(
 
@@ -276,37 +352,43 @@ public class AdminBookingService {
         );
 
 
-        // Update payment status
-
-        if (paymentReceived) {
-
-            booking.setPaymentStatus(
-                    PaymentStatus.PAID);
-
-        }
-
-
-        // Payment validation
+        // Full payment must be completed
 
         if (booking.getPaymentStatus()
                 != PaymentStatus.PAID) {
 
             throw new IllegalStateException(
 
-                    "Record the payment before confirming handover."
+                    "Complete full payment before confirming equipment handover."
 
             );
-
         }
 
 
-        // Update rental status
+        // Update booking status to ACTIVE
 
         booking.setBookingStatus(
                 BookingStatus.ACTIVE);
 
-        return bookingRepository.save(booking);
 
+        // Save booking
+
+        return bookingRepository.save(booking);
+    }
+
+
+    // =====================================
+    // EXISTING CONTROLLER COMPATIBILITY
+    // =====================================
+
+    public Booking confirmHandover(
+            Long id,
+            boolean paymentReceived) {
+
+        // Payment cannot be updated from handover.
+        // Only the stored payment status is checked.
+
+        return confirmHandover(id);
     }
 
 
@@ -329,19 +411,32 @@ public class AdminBookingService {
 
         );
 
+
         booking.setBookingStatus(
                 BookingStatus.COMPLETED);
 
-        return bookingRepository.save(booking);
 
+        return bookingRepository.save(booking);
     }
 
 
     // =====================================
-    // GET BOOKING BY ID
+    // GET BOOKING BY ID WITH WRITE LOCK
     // =====================================
 
     private Booking getBooking(Long id) {
+
+        bookingRepository.findByIdForUpdate(id)
+
+                .orElseThrow(() ->
+
+                        new IllegalArgumentException(
+
+                                "Booking #" + id + " was not found."
+
+                        )
+
+                );
 
         return bookingRepository.findWithDetailsById(id)
 
@@ -354,7 +449,6 @@ public class AdminBookingService {
                         )
 
                 );
-
     }
 
 
@@ -375,7 +469,6 @@ public class AdminBookingService {
             throw new IllegalStateException(message);
 
         }
-
     }
 
 
@@ -389,6 +482,7 @@ public class AdminBookingService {
                 List.copyOf(BLOCKING);
 
         return bookingRepository
+
                 .existsByEquipment_IdAndBookingStatusInAndStartDateLessThanEqualAndEndDateGreaterThanEqual(
 
                         booking.getEquipment().getId(),
@@ -400,7 +494,6 @@ public class AdminBookingService {
                         booking.getStartDate()
 
                 );
-
     }
 
 
@@ -419,10 +512,10 @@ public class AdminBookingService {
             default -> 2;
 
         };
-
     }
 
 }
+
 //package com.farmshare.service;
 //
 //import java.math.BigDecimal;

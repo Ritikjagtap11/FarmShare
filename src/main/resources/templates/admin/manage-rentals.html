@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en"
       xmlns:th="http://www.thymeleaf.org">
@@ -17,6 +18,86 @@
     <link rel="stylesheet"
           th:href="@{/css/admin.css}">
 
+    <style>
+
+        .payment-method {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .method-cash {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .method-online {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .method-unknown {
+            background: #eeeeee;
+            color: #555555;
+        }
+
+        .payment-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 145px;
+        }
+
+        .paid-btn {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .paid-btn:hover {
+            background: #1b5e20;
+        }
+
+        .waiting-payment {
+            color: #856404;
+            background: #fff3cd;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .disabled-btn {
+            background: #cccccc !important;
+            color: #666666 !important;
+            cursor: not-allowed !important;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .payment-transaction {
+            display: block;
+            font-size: 11px;
+            color: #666;
+            margin-top: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .table-box {
+            overflow-x: auto;
+        }
+
+    </style>
+
 </head>
 
 <body>
@@ -34,7 +115,9 @@
         <h1>Manage Rentals</h1>
 
         <p class="page-description">
+
             Manage equipment handover, payments and returns.
+
         </p>
 
 
@@ -44,6 +127,7 @@
              th:if="${success}"
              th:text="${success}"
              role="status">
+
         </div>
 
 
@@ -53,6 +137,7 @@
              th:if="${error}"
              th:text="${error}"
              role="alert">
+
         </div>
 
 
@@ -63,6 +148,7 @@
             <h3>
 
                 Total Rentals :
+
                 <span th:text="${#lists.size(rentals)}">
                     0
                 </span>
@@ -85,6 +171,8 @@
                         <th>Rental Dates</th>
 
                         <th>Total Amount</th>
+
+                        <th>Payment Method</th>
 
                         <th>Payment Status</th>
 
@@ -137,6 +225,7 @@
                             <span th:text="${#temporals.format(
                                 rental.startDate,
                                 'dd MMM yyyy')}">
+
                             </span>
 
                             <br>
@@ -148,6 +237,7 @@
                             <span th:text="${#temporals.format(
                                 rental.endDate,
                                 'dd MMM yyyy')}">
+
                             </span>
 
                         </td>
@@ -163,6 +253,50 @@
                                 'COMMA',
                                 2,
                                 'POINT')}">
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- Payment Method -->
+
+                        <td>
+
+                            <!-- Cash Payment -->
+
+                            <span class="payment-method method-cash"
+
+                                  th:if="${rental.paymentMethod != null
+                                      and rental.paymentMethod.name()
+                                      == 'CASH'}">
+
+                                CASH
+
+                            </span>
+
+
+                            <!-- Online Payment -->
+
+                            <span class="payment-method method-online"
+
+                                  th:if="${rental.paymentMethod != null
+                                      and rental.paymentMethod.name()
+                                      == 'ONLINE'}">
+
+                                ONLINE
+
+                            </span>
+
+
+                            <!-- Old Bookings -->
+
+                            <span class="payment-method method-unknown"
+
+                                  th:if="${rental.paymentMethod == null}">
+
+                                NOT SELECTED
+
                             </span>
 
                         </td>
@@ -173,9 +307,23 @@
                         <td>
 
                             <span class="badge"
+
                                   th:classappend="|badge-${rental.paymentStatus.name().toLowerCase()}|"
+
                                   th:text="${rental.paymentStatus}">
+
                             </span>
+
+
+                            <!-- Razorpay Transaction ID -->
+
+                            <small class="payment-transaction"
+
+                                   th:if="${rental.razorpayPaymentId != null}"
+
+                                   th:text="${rental.razorpayPaymentId}">
+
+                            </small>
 
                         </td>
 
@@ -185,8 +333,11 @@
                         <td>
 
                             <span class="badge"
+
                                   th:classappend="|badge-${rental.bookingStatus.name().toLowerCase()}|"
+
                                   th:text="${rental.bookingStatus}">
+
                             </span>
 
                         </td>
@@ -196,74 +347,170 @@
 
                         <td>
 
-                            <!-- Confirm Handover -->
-
-                            <form th:if="${rental.bookingStatus.name() == 'ACCEPTED'}"
-
-                                  th:action="@{/admin/rentals/{id}/handover(id=${rental.id})}"
-
-                                  method="post"
-
-                                  class="actions"
-
-                                  onsubmit="return confirm('Are you sure you want to confirm equipment handover?')">
+                            <div class="payment-actions">
 
 
-                                <!-- Payment Checkbox -->
+                                <!-- ======================== -->
+                                <!-- MARK CASH PAYMENT AS PAID -->
+                                <!-- ======================== -->
 
-                                <label class="check"
-                                       th:if="${rental.paymentStatus.name() != 'PAID'}">
+                                <form th:if="${rental.bookingStatus.name()
+                                                == 'ACCEPTED'
 
-                                    <input type="checkbox"
-                                           name="paymentReceived"
-                                           value="true"
-                                           required>
+                                            and rental.paymentMethod != null
 
-                                    Payment Received
+                                            and rental.paymentMethod.name()
+                                                == 'CASH'
 
-                                </label>
+                                            and rental.paymentStatus.name()
+                                                == 'PENDING'}"
+
+                                      th:action="@{/admin/rentals/{id}/paid(id=${rental.id})}"
+
+                                      method="post"
+
+                                      onsubmit="return confirm('Have you received the full rental amount in cash?');">
+
+                                    <button type="submit"
+                                            class="paid-btn">
+
+                                        Mark as Paid
+
+                                    </button>
+
+                                </form>
 
 
-                                <!-- Handover Button -->
+                                <!-- ======================== -->
+                                <!-- WAITING FOR ONLINE PAYMENT -->
+                                <!-- ======================== -->
 
-                                <button type="submit"
-                                        class="approve-btn">
+                                <div class="waiting-payment"
+
+                                     th:if="${rental.bookingStatus.name()
+                                                == 'ACCEPTED'
+
+                                            and rental.paymentMethod != null
+
+                                            and rental.paymentMethod.name()
+                                                == 'ONLINE'
+
+                                            and rental.paymentStatus.name()
+                                                == 'PENDING'}">
+
+                                    Waiting for Online Payment
+
+                                </div>
+
+
+                                <!-- ======================== -->
+                                <!-- PAYMENT METHOD NOT SELECTED -->
+                                <!-- ======================== -->
+
+                                <div class="waiting-payment"
+
+                                     th:if="${rental.bookingStatus.name()
+                                                == 'ACCEPTED'
+
+                                            and rental.paymentMethod == null
+
+                                            and rental.paymentStatus.name()
+                                                == 'PENDING'}">
+
+                                    Payment Method Not Selected
+
+                                </div>
+
+
+                                <!-- ======================== -->
+                                <!-- CONFIRM HANDOVER -->
+                                <!-- ONLY AFTER FULL PAYMENT -->
+                                <!-- ======================== -->
+
+                                <form th:if="${rental.bookingStatus.name()
+                                                == 'ACCEPTED'
+
+                                            and rental.paymentStatus.name()
+                                                == 'PAID'}"
+
+                                      th:action="@{/admin/rentals/{id}/handover(id=${rental.id})}"
+
+                                      method="post"
+
+                                      onsubmit="return confirm('Are you sure you want to confirm equipment handover?');">
+
+                                    <button type="submit"
+                                            class="approve-btn">
+
+                                        Confirm Handover
+
+                                    </button>
+
+                                </form>
+
+
+                                <!-- ======================== -->
+                                <!-- DISABLED HANDOVER BUTTON -->
+                                <!-- ======================== -->
+
+                                <button type="button"
+
+                                        class="disabled-btn"
+
+                                        th:if="${rental.bookingStatus.name()
+                                                    == 'ACCEPTED'
+
+                                                and rental.paymentStatus.name()
+                                                    != 'PAID'}"
+
+                                        disabled
+
+                                        title="Complete full payment before handover">
 
                                     Confirm Handover
 
                                 </button>
 
-                            </form>
+
+                                <!-- ======================== -->
+                                <!-- CONFIRM EQUIPMENT RETURN -->
+                                <!-- ACTIVE -> COMPLETED -->
+                                <!-- ======================== -->
+
+                                <form th:if="${rental.bookingStatus.name()
+                                                == 'ACTIVE'}"
+
+                                      th:action="@{/admin/rentals/{id}/return(id=${rental.id})}"
+
+                                      method="post"
+
+                                      onsubmit="return confirm('Are you sure the equipment has been returned?');">
+
+                                    <button type="submit"
+                                            class="btn">
+
+                                        Confirm Return
+
+                                    </button>
+
+                                </form>
 
 
-                            <!-- Confirm Return -->
+                                <!-- ======================== -->
+                                <!-- COMPLETED RENTAL -->
+                                <!-- ======================== -->
 
-                            <form th:if="${rental.bookingStatus.name() == 'ACTIVE'}"
+                                <span th:if="${rental.bookingStatus.name()
+                                                == 'COMPLETED'}"
 
-                                  th:action="@{/admin/rentals/{id}/return(id=${rental.id})}"
+                                      class="badge badge-completed">
 
-                                  method="post"
+                                    Returned
 
-                                  onsubmit="return confirm('Are you sure the equipment has been returned?')">
-
-                                <button type="submit"
-                                        class="btn">
-
-                                    Confirm Return
-
-                                </button>
-
-                            </form>
+                                </span>
 
 
-                            <!-- Completed Rental -->
-
-                            <span th:if="${rental.bookingStatus.name() == 'COMPLETED'}"
-                                  class="badge badge-completed">
-
-                                Returned
-
-                            </span>
+                            </div>
 
                         </td>
 
@@ -290,6 +537,7 @@
 </body>
 
 </html>
+
 
 <!-- <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">

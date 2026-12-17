@@ -19,6 +19,7 @@ import com.farmshare.entities.Equipment;
 import com.farmshare.service.BookingService;
 
 import lombok.RequiredArgsConstructor;
+import com.farmshare.enums.PaymentMethod;
 
 @Controller
 @RequestMapping("/bookings")
@@ -44,21 +45,76 @@ public class BookingController {
     // 2. POST /bookings/create -> Submit booking
     @PostMapping("/create")
     public String createBooking(
+
             @RequestParam Long equipmentId,
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,
+
+            @RequestParam
+            @DateTimeFormat(
+                iso = DateTimeFormat.ISO.DATE
+            )
+            LocalDate startDate,
+
+            @RequestParam
+            @DateTimeFormat(
+                iso = DateTimeFormat.ISO.DATE
+            )
+            LocalDate endDate,
+
+            @RequestParam PaymentMethod paymentMethod,
+
             Principal principal,
+
             RedirectAttributes redirectAttributes) {
+
         try {
-            Booking savedBooking = bookingService.createBooking(equipmentId, principal.getName(), startDate, endDate);
-            redirectAttributes.addFlashAttribute("successMessage",
-                    "Booking request submitted successfully! Booking ID: #" + savedBooking.getId());
-            return "redirect:/bookings/" + savedBooking.getId();
+
+            Booking savedBooking =
+                    bookingService.createBooking(
+                        equipmentId,
+                        principal.getName(),
+                        startDate,
+                        endDate,
+                        paymentMethod
+                    );
+
+            redirectAttributes.addFlashAttribute(
+                "successMessage",
+                "Booking request submitted successfully!"
+                + " Booking ID: #"
+                + savedBooking.getId()
+            );
+
+            return "redirect:/bookings/"
+                    + savedBooking.getId();
+
         } catch (RuntimeException ex) {
-            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
-            return "redirect:/bookings/new/" + equipmentId;
+
+            redirectAttributes.addFlashAttribute(
+                "errorMessage",
+                ex.getMessage()
+            );
+
+            return "redirect:/bookings/new/"
+                    + equipmentId;
         }
     }
+//    @PostMapping("/create")
+//    public String createBooking(
+//            @RequestParam Long equipmentId,
+//            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
+//            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,
+//            Principal principal,
+//            RedirectAttributes redirectAttributes) {
+//        try {
+//            Booking savedBooking = bookingService.createBooking(equipmentId, principal.getName(), startDate, endDate);
+//            redirectAttributes.addFlashAttribute("successMessage",
+//                    "Booking request submitted successfully! Booking ID: #" + savedBooking.getId());
+//            return "redirect:/bookings/" + savedBooking.getId();
+//        } catch (RuntimeException ex) {
+//            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
+//            return "redirect:/bookings/new/" + equipmentId;
+//        }
+//    }
 
     // 3. GET /bookings/my -> My bookings
     @GetMapping("/my")
