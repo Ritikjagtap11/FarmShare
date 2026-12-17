@@ -188,80 +188,61 @@
             </div>
 
 
-            <!-- Equipment Cards -->
+            
+<!-- Equipment Cards -->
+<div class="home-equipment-grid"
+     th:if="${equipmentList != null
+             and !#lists.isEmpty(equipmentList)}">
 
-            <div class="home-equipment-grid"
+    <div class="home-equipment-card"
+         th:each="equipment, status : ${equipmentList}"
+         th:if="${status.index < 6}">
 
-                 th:if="${equipmentList != null
-                          and !#lists.isEmpty(equipmentList)}">
+        <!-- Equipment Image -->
+        <div class="equipment-image-container">
+            <img th:if="${equipment.imageUrl != null
+                         and !#strings.isEmpty(equipment.imageUrl)}"
+                 th:src="${equipment.imageUrl}"
+                 th:alt="${equipment.name}"
+                 class="equipment-card-image">
 
-
-                <div class="home-equipment-card"
-
-                     th:each="equipment, status : ${equipmentList}"
-
-                     th:if="${status.index < 6}">
-
-
-                    <!-- Equipment Name -->
-
-                    <h3 th:text="${equipment.name}">
-                    </h3>
-
-
-                    <!-- Category -->
-
-                    <p>
-
-                        <strong>Category:</strong>
-
-                        <span th:text="${equipment.category}">
-                        </span>
-
-                    </p>
-
-
-                    <!-- Location -->
-
-                    <p>
-
-                        <strong>Location:</strong>
-
-                        <span th:text="${equipment.location}">
-                        </span>
-
-                    </p>
-
-
-                    <!-- Rental Price -->
-
-                    <div class="equipment-price">
-
-                        ₹<span th:text="${#numbers.formatDecimal(
-                            equipment.pricePerDay,
-                            1,
-                            'COMMA',
-                            2,
-                            'POINT')}">
-                        </span>
-
-                        / Day
-
-                    </div>
-
-
-                    <!-- View Details Button -->
-
-                    <a th:href="@{/equipment/{id}(id=${equipment.id})}"
-                       class="home-details-btn">
-
-                        View Details
-
-                    </a>
-
-                </div>
-
+            <div th:unless="${equipment.imageUrl != null
+                            and !#strings.isEmpty(equipment.imageUrl)}"
+                 class="equipment-image-placeholder">
+                No Image Available
             </div>
+        </div>
+
+        <!-- Equipment Name -->
+        <h3 th:text="${equipment.name}"></h3>
+
+        <!-- Category -->
+        <p>
+            <strong>Category:</strong>
+            <span th:text="${equipment.category}"></span>
+        </p>
+
+        <!-- Location -->
+        <p>
+            <strong>Location:</strong>
+            <span th:text="${equipment.location}"></span>
+        </p>
+
+        <!-- Rental Price -->
+        <div class="equipment-price">
+            ₹<span th:text="${#numbers.formatDecimal(
+                equipment.pricePerDay, 1, 'COMMA', 2, 'POINT')}"></span>
+            / Day
+        </div>
+
+        <!-- View Details Button -->
+        <a th:href="@{/equipment/{id}(id=${equipment.id})}"
+           class="home-details-btn">
+            View Details
+        </a>
+
+    </div>
+</div>
 
 
             <!-- No Equipment Available -->

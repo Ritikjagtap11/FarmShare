@@ -145,6 +145,35 @@
             padding-top: 15px;
             margin-bottom: 15px;
         }
+        
+        
+/* Browse Equipment Image */
+.browse-image-container {
+    width: 100%;
+    height: 450px;
+    overflow: hidden;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background: #f2f2f2;
+}
+
+.browse-equipment-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.browse-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #777;
+    font-size: 14px;
+}
+        
 
 
         /* View Details Button */
@@ -367,80 +396,65 @@
 
         <!-- Equipment Cards -->
 
-        <div class="browse-grid"
-             th:if="${!#lists.isEmpty(equipmentList)}">
+       
+<div class="browse-grid"
+     th:if="${!#lists.isEmpty(equipmentList)}">
 
+    <div class="browse-card"
+         th:each="equipment : ${equipmentList}">
 
-            <div class="browse-card"
-                 th:each="equipment : ${equipmentList}">
+        <!-- Equipment Image -->
+        <div class="browse-image-container">
 
+            <img th:if="${equipment.imageUrl != null
+                         and !#strings.isEmpty(equipment.imageUrl)}"
+                 th:src="${equipment.imageUrl}"
+                 th:alt="${equipment.name}"
+                 class="browse-equipment-image">
 
-                <!-- Equipment Name -->
-
-                <h3 th:text="${equipment.name}">
-                </h3>
-
-
-                <!-- Equipment Category -->
-
-                <p>
-
-                    <strong>Category:</strong>
-
-                    <span th:text="${equipment.category}">
-                    </span>
-
-                </p>
-
-
-                <!-- Equipment Location -->
-
-                <p>
-
-                    <strong>Location:</strong>
-
-                    <span th:text="${equipment.location}">
-                    </span>
-
-                </p>
-
-
-                <!-- Equipment Description -->
-
-                <p class="description"
-                   th:text="${equipment.description}">
-                </p>
-
-
-                <!-- Equipment Price -->
-
-                <div class="price">
-
-                    ₹<span th:text="${#numbers.formatDecimal(
-                        equipment.pricePerDay,
-                        1,
-                        'COMMA',
-                        2,
-                        'POINT')}">
-                    </span>
-
-                    / Day
-
-                </div>
-
-
-                <!-- View Details Button -->
-
-                <a th:href="@{/equipment/{id}(id=${equipment.id})}"
-                   class="details-btn">
-
-                    View Details
-
-                </a>
-
+            <div th:unless="${equipment.imageUrl != null
+                            and !#strings.isEmpty(equipment.imageUrl)}"
+                 class="browse-image-placeholder">
+                No Image Available
             </div>
 
         </div>
+
+        <!-- Equipment Name -->
+        <h3 th:text="${equipment.name}"></h3>
+
+        <!-- Equipment Category -->
+        <p>
+            <strong>Category:</strong>
+            <span th:text="${equipment.category}"></span>
+        </p>
+
+        <!-- Equipment Location -->
+        <p>
+            <strong>Location:</strong>
+            <span th:text="${equipment.location}"></span>
+        </p>
+
+        <!-- Equipment Description -->
+        <p class="description"
+           th:text="${equipment.description}">
+        </p>
+
+        <!-- Equipment Price -->
+        <div class="price">
+            ₹<span th:text="${#numbers.formatDecimal(
+                equipment.pricePerDay, 1, 'COMMA', 2, 'POINT')}"></span>
+            / Day
+        </div>
+
+        <!-- View Details Button -->
+        <a th:href="@{/equipment/{id}(id=${equipment.id})}"
+           class="details-btn">
+            View Details
+        </a>
+
+    </div>
+</div>
 
 
         <!-- No Equipment Found -->

@@ -128,6 +128,13 @@
     <version>1.4.10</version>
 </dependency>
 
+<!-- Source: https://mvnrepository.com/artifact/com.cloudinary/cloudinary-http44 -->
+<dependency>
+    <groupId>com.cloudinary</groupId>
+    <artifactId>cloudinary-http44</artifactId>
+    <version>1.39.0</version>
+</dependency>
+
 	</dependencies>
 
 	<build>

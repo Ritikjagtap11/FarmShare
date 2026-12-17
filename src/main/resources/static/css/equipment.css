@@ -92,6 +92,15 @@
     cursor: not-allowed;
 }
 
+/* Equipment Image Thumbnail */
+.equipment-thumbnail {
+    width: 90px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
 
 /* Form Buttons Container */
 

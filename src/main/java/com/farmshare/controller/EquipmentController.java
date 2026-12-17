@@ -26,6 +26,7 @@ public class EquipmentController {
 
     // Constructor Based Dependency Injection
     private final EquipmentService equipmentService;
+   
 
     // 1. Display All Equipment
     @GetMapping
@@ -90,6 +91,7 @@ public class EquipmentController {
         requestDTO.setDescription(responseDTO.getDescription());
         requestDTO.setPricePerDay(responseDTO.getPricePerDay());
         requestDTO.setLocation(responseDTO.getLocation());
+        requestDTO.setImageUrl(responseDTO.getImageUrl());
         requestDTO.setAvailable(responseDTO.getAvailable());
 
         // Send data to Thymeleaf View
@@ -111,12 +113,17 @@ public class EquipmentController {
             RedirectAttributes flashMap) {
 
         // Check validation errors
-        if (result.hasErrors()) {
+    	if (result.hasErrors()) {
 
-            map.addAttribute("equipmentId", id);
+    	    map.addAttribute("equipmentId", id);
 
-            return "equipment/edit-equipment";
-        }
+    	    EquipmentResponseDTO existingEquipment =
+    	            equipmentService.getEquipmentById(id);
+
+    	    equipmentDTO.setImageUrl(existingEquipment.getImageUrl());
+
+    	    return "equipment/edit-equipment";
+    	}
 
         // Call Service Layer
         equipmentService.updateEquipment(id, equipmentDTO);

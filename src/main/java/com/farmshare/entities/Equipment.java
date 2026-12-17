@@ -36,6 +36,9 @@ public class Equipment {
 
     @Column(length = 100)
     private String location;
+    
+    @Column(name = "image_url", length = 1000)
+    private String imageUrl;
 
     @Column(nullable = false)
     @Builder.Default

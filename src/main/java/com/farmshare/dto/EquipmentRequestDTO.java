@@ -14,6 +14,8 @@ import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import lombok.ToString;
 
+import org.springframework.web.multipart.MultipartFile;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -50,4 +52,6 @@ public class EquipmentRequestDTO {
     @NotNull(message = "Availability is required")
     private Boolean available = true;
 
+    private MultipartFile image;
+    private String imageUrl;
 }
